@@ -10,3 +10,4 @@ results/*/traces/
 results/langgraph_qwen7b/
 !results/taubench_llm_phase1/traces/
 !results/taubench_llm_grounded/traces/
+results/phase2_*/model_cache.jsonl
