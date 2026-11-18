@@ -11,6 +11,7 @@ import copy
 import json
 import dataclasses
 import time
+import requests
 from dataclasses import dataclass, field
 
 from .agents import StageOutput, _llm_json
@@ -19,6 +20,7 @@ from .faults import Injector
 from .state_restore import compensate_actions
 from .tasks import remaining_need
 from .tools import ToolBox
+from .verifier import Verdict
 from .trace import Trace
 from .world import digest
 
@@ -38,7 +40,11 @@ class BudgetLLM:
         if self.calls >= self.limit:
             raise BudgetExceeded('model call budget exhausted')
         self.calls += 1
-        result = self.client.chat(messages)
+        try:
+            result = self.client.chat(messages)
+        except requests.RequestException as exc:
+            self.requests.append(dict(messages=copy.deepcopy(messages), error=str(exc)))
+            raise
         self.history.append(result)
         self.requests.append(dict(messages=copy.deepcopy(messages), response=result.text))
         return result
@@ -72,6 +78,7 @@ class Attempt:
     usage: list[dict] = field(default_factory=list)
     service_s: float = 0.0
     simulated_s: float = 0.0
+    tracking_s: float = 0.0
     wall_s: float = 0.0
     verify_checks: int = 0
     verify_failures: int = 0
@@ -86,10 +93,11 @@ class Attempt:
 
 class RecoveryWorkflow:
     def __init__(self, agents, *, shape='branched', verifier=None, max_stages=24,
-                 timeout_s=30.0, store=None, trace=None):
+                 timeout_s=30.0, store=None, trace=None, tracking=True):
         if shape not in ('chain', 'branched'):
             raise ValueError(shape)
         self.agents, self.shape, self.verifier = agents, shape, verifier
+        self.tracking = tracking
         self.max_stages, self.timeout_s = max_stages, timeout_s
         self.store = store if store is not None else ArtifactStore()
         self.trace = trace if trace is not None else Trace('phase2')
@@ -144,7 +152,10 @@ class RecoveryWorkflow:
             return StageOutput(dict(copy.deepcopy(records['order_research'].artifact.content),
                                     **copy.deepcopy(records['inventory_research'].artifact.content)))
         if node == 'planner':
-            return self.agents[1].run(task, records['research'].artifact.content)
+            facts = records['research'].artifact.content
+            if not facts.get('required_items'):
+                return StageOutput(dict(feasible=True, allocation={}, actions=[], rationale='nothing remains to ship'))
+            return self.agents[1].run(task, facts)
         return self.agents[2].run(task, records['planner'].artifact.content)
 
     def _verify(self, node, content, records, task, world):
@@ -153,12 +164,16 @@ class RecoveryWorkflow:
         if node == 'research':
             return self.verifier.check_research(task, content, world)
         if node == 'planner':
+            if (content is not None and not content.get('actions')
+                    and not remaining_need(world.orders[task['order_id']])):
+                return Verdict(True, reads=1)
             return self.verifier.check_plan(task, content, world)
         return self.verifier.check_calls(task, records['planner'].artifact.content, content, world)
 
     def execute(self, task, world, inj, *, phase='main', reuse=None, max_retries=2, effects=True):
         start = time.perf_counter()
-        self.task_hash = digest({k: v for k, v in task.items() if k != "initial_state"})
+        self.task_hash = (digest({k: v for k, v in task.items() if k != "initial_state"})
+                          if self.tracking else "untracked")
         result = Attempt()
         llm = getattr(self.agents[0], 'llm', None)
         history_start = len(getattr(llm, 'history', []))
@@ -166,19 +181,23 @@ class RecoveryWorkflow:
         reuse = reuse or {}
         for node, parents in self.graph.items():
             if node in reuse:
+                tracking_tick = time.perf_counter()
                 record = reuse[node]
                 # Content-addressed parent linkage prevents a changed parent from slipping through.
                 if any(record.parent_hashes.get(p) != result.records[p].artifact.content_hash for p in parents):
+                    result.tracking_s += time.perf_counter() - tracking_tick
                     result.aborted = 'reuse parent mismatch'
                     break
                 if (record.task_hash != self.task_hash or
                         digest(record.artifact.content) != record.artifact.content_hash or any(
                         digest(read_value(world, k)) != h for k, h in record.read_hashes.items())):
+                    result.tracking_s += time.perf_counter() - tracking_tick
                     result.aborted = 'reuse changed after validation'
                     break
                 result.records[node] = record
                 result.reused.append(node)
                 self.trace.log('reuse', node=node, artifact_id=record.artifact.artifact_id, phase=phase)
+                result.tracking_s += time.perf_counter() - tracking_tick
                 continue
             try:
                 for attempt in range(max_retries + 1):
@@ -208,18 +227,22 @@ class RecoveryWorkflow:
                             content = inj.after_plan(content, attempt)
                         elif node == 'executor':
                             content = inj.after_calls(content, attempt, world)
+                    tracking_tick = time.perf_counter()
                     aid = self.store.new_id(f'{phase}_{node}')
                     art = Artifact(aid, node, node, copy.deepcopy(content),
                                    [result.records[p].artifact.artifact_id for p in parents],
-                                   dict(out.read_versions), attempt=attempt, world_version=world.version)
-                    self.store.add(art)
-                    record = NodeRecord(art, {k: digest(read_value(world, k)) for k in out.read_versions},
+                                   dict(out.read_versions) if self.tracking else {}, attempt=attempt, world_version=world.version,
+                                   content_hash="" if self.tracking else "untracked")
+                    if self.tracking:
+                        self.store.add(art)
+                    record = NodeRecord(art, {k: digest(read_value(world, k)) for k in out.read_versions} if self.tracking else {},
                                         {p: result.records[p].artifact.content_hash for p in parents}, self.task_hash)
                     result.records[node] = record
                     if node == fault_node and attempt == 0:
                         result.faulty_artifact = aid
                     self.trace.log('artifact', node=node, artifact=dataclasses.asdict(art),
                                    read_hashes=record.read_hashes, task_hash=record.task_hash, phase=phase)
+                    result.tracking_s += time.perf_counter() - tracking_tick
                     # Stale faults change the environment after the published research/plan.
                     if node in ('research', 'planner') and attempt == 0:
                         event = inj.between('researcher' if node == 'research' else 'planner', world)
@@ -253,7 +276,7 @@ class RecoveryWorkflow:
                     if content is None or (verdict and not verdict.ok):
                         result.aborted = f'invalid {node}'
                     break
-            except (BudgetExceeded, ValueError, TypeError, KeyError) as exc:
+            except (BudgetExceeded, ValueError, TypeError, KeyError, requests.RequestException) as exc:
                 result.aborted = f'{type(exc).__name__}: {exc}'
             if result.aborted:
                 break
@@ -270,6 +293,7 @@ class RecoveryWorkflow:
         return result
 
     def apply_tools(self, task, world, result, inj, phase='main'):
+        tool_tick = time.perf_counter()
         if result.aborted or 'executor' not in result.records:
             return
         calls = result.records['executor'].artifact.content.get('tool_calls', [])
@@ -279,7 +303,8 @@ class RecoveryWorkflow:
         for index, call in enumerate(calls[:limit]):
             tick = time.perf_counter()
             value = tb.call(call['tool'], call['args'], meta=dict(phase=phase,
-                           artifact=result.records['executor'].artifact.artifact_id, call_idx=index))
+                           artifact=result.records['executor'].artifact.artifact_id, call_idx=index,
+                           warehouse_status=world.warehouses.get(call['args'].get('warehouse'), {}).get('status')))
             result.service_s += time.perf_counter() - tick
             result.action_seqs.append(len(world.action_log) - 1)
             self.trace.log('tool_call', entry=world.action_log[-1], phase=phase)
@@ -287,6 +312,7 @@ class RecoveryWorkflow:
             result.service_s += self.timeout_s
             result.simulated_s += self.timeout_s
             result.aborted = 'executor timeout after partial effects'
+        result.wall_s += time.perf_counter() - tool_tick
 
     def reuse_plan(self, previous, faulty_artifact, world, *, precision='values', task=None):
         """Invalidate the supplied result and descendants, then validate all candidate reads.
@@ -295,6 +321,8 @@ class RecoveryWorkflow:
         same observed value. Version mode rejects any version change (conservative ablation).
         Neither mode uses a clean-run answer or a fault's field-level identity.
         """
+        if not self.tracking:
+            raise ValueError('selective recovery requires provenance tracking')
         if precision not in ('values', 'versions'):
             raise ValueError(precision)
         if faulty_artifact not in self.store.artifacts:

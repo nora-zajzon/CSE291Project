@@ -11,3 +11,10 @@ results/langgraph_qwen7b/
 !results/taubench_llm_phase1/traces/
 !results/taubench_llm_grounded/traces/
 results/phase2_*/model_cache.jsonl
+# Development runs remain on disk; final studies and their trace archives are versioned.
+results/phase2_v2_development_*/
+results/phase2_v2_llm_pilot/
+results/phase2_v2_scripted_early_n*/
+results/phase2_v2_scripted_late_n*/
+results/phase2_v2_overhead/
+results/phase2_v2_state_cases/

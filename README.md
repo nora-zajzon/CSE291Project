@@ -2,9 +2,9 @@
 
 A researcher → planner → executor workflow over a deterministic simulated order-fulfillment
 environment, with a fault-injection harness, artifact-level and field-level dependency tracking,
-full-restart recovery baselines, and always-verify baselines. Phase 1 (this code) measures clean
-behavior, fault propagation, and the cost of conservative recovery. Phase 2 will add
-dependency-aware selective invalidation on top of the same traces.
+full-restart recovery baselines, and always-verify baselines. Phase 1 measures clean
+behavior, fault propagation, and recovery costs. Phase 2 implements dependency-aware selective
+recovery with validated reuse, shared-state compensation, and chain/branched workflows.
 
 ```
 World (inventory, orders, reservations, shipments, emails, refunds)
@@ -19,6 +19,148 @@ Researcher (LLM) ── fact sheet artifact ──► Planner (LLM) ── plan 
 
 The agents reason with an LLM; the world itself is deterministic, so correctness is checked
 programmatically (no LLM judge).
+
+## Phase 2: selective recovery and evaluation
+
+`masrec/phase2.py` implements an artifact DAG using the Phase 1 agents, tools, task dataset and
+fault injector. The chain has three agent stages; the branched workflow has independent order
+and inventory researchers, a deterministic merge, then planner and executor (four agent stages).
+The merge is included in node budgets, but excluded from agent-stage counts. Completed orders
+produce an empty plan, avoiding spurious failures when a timeout follows the last shipment.
+
+Every recovery method receives the same faulty artifact ID, not a clean answer or a field-repair
+hint. Selective recovery invalidates that result and its transitive dependents, compensates owned
+reversible effects, and checks candidate reuse against content hashes, task context, parent hashes,
+and current read values. Invalid roots invalidate their dependents even outside the original fault
+cone. Inputs are checked again when consumed. `selective_values` permits reuse after compensation
+restores the same observed value; `selective_versions` conservatively rejects any read-version change.
+This is artifact/branch-level recovery, not minimal field-level causal inference.
+
+Baselines are no recovery, snapshot restart, compensation restart, and always verifying with rules.
+An LLM-verification baseline is also supported. `--max-stages` and `--max-llm-calls` cap each attempt;
+`--total-stage-budget` and `--total-llm-budget` additionally cap the **entire initial + recovery trial**.
+Verification checks, retries and JSON-repair requests consume the same total cap. Cached requests
+are charged their original logical calls/tokens, so memoization does not give a method extra budget.
+
+### Reproduce the final studies
+
+Run Ollama in another terminal (`ollama serve`) for local inference. The study helper checkpoints
+after every task/fault pair and resumes completed cases without overwriting their measurements.
+Resume refuses changed configurations or engine source hashes. No paid API is needed.
+The saved runs include exact generation sources in `source.tar.gz`. Use a suffix for a fresh
+replication with the current code; it creates separate outputs, study-plan and response-cache files.
+
+```bash
+.venv/bin/python -m pytest -q tests
+# Full 25-task scripted matrix: both workflow shapes, both timings, total node caps 8 and 12.
+.venv/bin/python run_phase2_study.py --group scripted --suffix reproduction
+# Real Qwen2.5-7B: four predeclared tasks, two seeds, temperature 0.3, both timings,
+# total model-call caps 6 and 12; followed by an uncached timing/LLM-verifier check.
+.venv/bin/python run_phase2_study.py --group llm --suffix reproduction
+# Continue just one job if needed (see data/phase2_v2_llm_study.json for job names).
+.venv/bin/python run_phase2_study.py --group llm --only llm_early_c12 --suffix reproduction
+# Separate real-filesystem validation and paired provenance-overhead ablation.
+.venv/bin/python run_phase2_state_cases.py --out results/my_state_cases
+.venv/bin/python benchmark_phase2.py --out results/my_overhead
+```
+
+The LLM cohort is T04, T08, T10 and T12 (single-warehouse multi-item, one feasible warehouse,
+multiple feasible warehouses, and split fulfillment). Task types were selected before final Phase 2
+outcomes; T08 also had prior Phase 1 upsell-propagation evidence. Eight fault types cover bad facts,
+an irrelevant-field control, planner/executor errors, stale state, partial execution, persistent upsell
+instructions, and a compromised planner. Task eligibility determines the exact schedule. Both seeds
+and all selected tasks are retained regardless of success. An additional two-task, one-seed run uses
+no response cache (disk or memory) and includes LLM verification. That timing-validation cohort is reported
+separately from the primary study, rather than silently changing the task mix in the main averages.
+
+`after_effects` reveals the faulty result after the initial workflow has acted. `before_tools` reveals
+it after results have propagated but before mutations. Executor timeouts necessarily occur after
+effects; the actual timing is recorded, and duplicate logical timeout cases across sweeps are removed
+from pooled reporting. Early trials retain a no-recovery continuation solely to measure propagation;
+recovery cannot read that continuation or a clean answer. Conditions use a reproducibly shuffled
+order in LLM runs. Shared response caching fixes trajectories across methods/budgets; observed cache
+elapsed time is not claimed as an inference speedup. The uncached check provides separate timings.
+
+### Recovery semantics and state scope
+
+`masrec/recovery_evaluation.py` judges safety from the task and append-only physical-effect history,
+not equality with a clean shipment route. Safe recovery requires a completed correct task, authorized
+warehouse/order actions, no overshipment or physical/database mismatch, no duplicate or premature
+completion notifications, and no erased irreversible effects, lost updates, or restoration conflicts.
+Legal alternative routes are accepted. `legacy_trace_match` preserves the older conservative metric
+only as a diagnostic. Final database correctness (`success`) and safe recovery (`strict_recovered`)
+remain separate, so rollback cannot hide a truck already dispatched or a refund already issued.
+
+Reservation-ID releases and additive inventory inverses preserve concurrent stock consumption.
+Conflicting external status writes cause a safe abort. Prompt memory is rebuilt from validated
+artifacts. Persistent poisoned source records stay poisoned unless verification sanitizes them.
+`masrec/state_restore.py` also provides a real `FileJournal`: pass it to
+`recover(..., file_journal=journal)` to restore output files tagged with invalidated artifacts.
+External overwrites are preserved and block recovery. Writers must be quiescent before restoration;
+process snapshots, distributed locking, live-browser state and arbitrary remote-service rollback
+are outside this implementation. Simulated shipments/emails/refunds model irreversible effects.
+The file/status study distinguishes safe conflict handling from successfully completing the task.
+
+### Data for the writeup and figures
+
+Final datasets use the `results/phase2_v2_*` names declared by the study helper. Original
+`results/phase2_scripted_*` files are legacy measurements and should not be mixed with v2 metrics.
+Each final run saves `clean.csv`, `runs.csv`, exact fault schedules, source/model/runtime metadata,
+clean references for resume, and gzip JSONL traces. Trace exports can be bundled as `traces.tar.gz`.
+The raw traces contain prompts, model responses, intermediate artifacts, validations and tool actions.
+`validation.json` records CSV/trace consistency, source hashes and budget checks; `trace_index.csv`
+lists the archived traces. A client bug that retained in-memory responses with `--no-cache` was
+fixed and regression-tested before regenerating the final uncached cohort; that cohort has zero
+response-cache hits. The cached primary runs retain their exact earlier source snapshots.
+
+```bash
+# One completed run: summary CSV/JSON (omit --no-figures to also render plots).
+.venv/bin/python analyze_phase2.py results/phase2_v2_llm_late_c12 --no-figures
+# Audit completed verification checks against the programmatic specification.
+.venv/bin/python audit_phase2_verification.py results/phase2_v2_llm_uncached
+# Validate scores against raw traces, total budgets, and exact archived sources.
+.venv/bin/python package_phase2_results.py results/phase2_v2_llm_uncached
+# Combined, version-checked writeup package; list only the completed final cohorts.
+.venv/bin/python build_phase2_artifacts.py \
+  --runs results/phase2_v2_llm_late_c12 results/phase2_v2_llm_early_c12 \
+         results/phase2_v2_llm_late_c6 results/phase2_v2_llm_early_c6 \
+         results/phase2_v2_llm_uncached \
+         results/phase2_v2_scripted_final_late_n12 results/phase2_v2_scripted_final_early_n12 \
+         results/phase2_v2_scripted_final_late_n8 results/phase2_v2_scripted_final_early_n8 \
+  --overhead results/phase2_v2_overhead_final --state-cases results/phase2_v2_state_cases_final \
+  --out results/phase2_writeup_v2
+```
+
+The writeup package exports per-run data, per-task breakdowns, common-applied and all-assigned
+budget views, propagation strata, paired differences against restart, source hashes, computed
+`writeup_facts.json`, illustrative trace witnesses, and the exact CSV inputs for each PDF/PNG figure.
+`results/phase2_writeup_v2/README.md` explains the data, `data_dictionary.json` defines columns and
+units, and `figure_index.csv` maps figures to source tables. `report_figures.pdf` collects four
+suggested report panels; individual vector PDFs are available for direct inclusion in the report.
+`writeup_data_and_figures.zip` bundles the analysis data and figure assets. Raw trace/source archives
+stay with each experiment directory. The figure pack is an asset collection, not the final report.
+Cost differences are also restricted to pairs where both methods safely recovered, so a budget abort
+is not mistaken for cheap recovery. Primary, timing-validation, accidental and adversarial cohorts
+are kept separate. Study condition rows are repeated task/fault/seed cases, not independent tasks.
+The verifier audit scores completed LLM checks against the finite handwritten rule specification.
+The rule baseline implements that specification, so its agreement is a consistency check rather
+than independent detector validation. Fault detection remains separate from oracle-guided recovery.
+
+Recomputation metrics include verification retries: `recomputed_stages` counts distinct agent nodes
+with multiple evaluations; `reexecuted_stage_evaluations` counts every evaluation beyond the first;
+`stage_evaluations` counts all agent evaluations; `node_evaluations` also counts deterministic merges.
+Actual model requests and tokens are separate because an agent stage may have JSON retries or a
+completed-order shortcut. `tracking_total_s` covers recorded provenance and reuse validation;
+`trace_export_s` separately measures serialization/compression/output. Timers such as `bookkeeping_s`
+can overlap and should not be added indiscriminately. Observed elapsed time, original model service,
+and cache-adjusted latency (including simulated waits) are retained separately.
+
+Eligibility uses the common no-recovery fault application, so a proactive verifier is not dropped
+from a paired comparison merely because it prevented the fault hook from being reached. All assigned
+cases are also retained for fixed-budget comparisons. Propagating-only views identify faults that
+actually changed behavior; ignored messages are controls, not evidence of robust recovery. Scripted
+agents do not interpret malicious notes, and any LLM refusal result applies only to the tested cases.
+No general guarantee against arbitrary malicious agents is claimed.
 
 ## Layout
 
@@ -46,7 +188,6 @@ programmatically (no LLM judge).
 | `third_party/tau-bench` | Sierra tau-bench (git submodule, commit `59a200c6`) |
 | `data/tasks.json` | Generated task dataset with ground truth |
 | `results/<run>/` | `runs.csv` (one row per run), `fault_schedule.jsonl`, `traces/*.jsonl`, `summary.md`, `figures/` |
-| `report/phase1_report.md` | Phase 1 write-up and timeline |
 
 ## Running
 
@@ -90,7 +231,7 @@ ollama pull qwen2.5:7b-instruct
 .venv/bin/python analyze_external.py --tau results/taubench_replay --lg results/langgraph_scripted --native results/scripted --out results/external_summary.md
 ```
 
-The [Phase 1 report](report/phase1_report.md) uses the [pooled custom-workflow summary](results/qwen7b/summary.md):
+The [pooled Phase 1 custom-workflow summary](results/qwen7b/summary.md) combines:
 1,880 original runs plus 375 supplemental-attack runs. The analysis command above combines both
 CSV files and writes the summary and figures under `results/qwen7b/`; analyzing only that directory
 would instead report the original cohort. With no `--faults` filter, the current harness schedules

@@ -59,8 +59,8 @@ class LLMClient:
         lat = time.perf_counter() - t
         rec = {"key": key, "text": text, "pt": pt, "ct": ct, "lat": lat}
         with self._lock:
-            self._cache[key] = rec
             if self.cache_path:
+                self._cache[key] = rec
                 self.cache_path.parent.mkdir(parents=True, exist_ok=True)
                 with self.cache_path.open("a") as f:
                     f.write(json.dumps(rec) + "\n")
