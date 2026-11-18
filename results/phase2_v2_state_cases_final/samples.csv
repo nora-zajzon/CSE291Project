@@ -1,0 +1,121 @@
+case,repeat,backend,real_filesystem,safe_handling,expected_abort,aborted,task_correctness,retained_valid_file,recovery_wall_s,recomputed_stages,compensation_conflicts,file_conflicts
+owned_overwrite,0,scripted,1,1,0,,1,1,0.0005297919269651175,2,0,0
+owned_overwrite,1,scripted,1,1,0,,1,1,0.00044341699685901403,2,0,0
+owned_overwrite,2,scripted,1,1,0,,1,1,0.00041924999095499516,2,0,0
+owned_overwrite,3,scripted,1,1,0,,1,1,0.00043354195076972246,2,0,0
+owned_overwrite,4,scripted,1,1,0,,1,1,0.0004214999498799443,2,0,0
+owned_overwrite,5,scripted,1,1,0,,1,1,0.00040366698522120714,2,0,0
+owned_overwrite,6,scripted,1,1,0,,1,1,0.0004010830307379365,2,0,0
+owned_overwrite,7,scripted,1,1,0,,1,1,0.0004122919635847211,2,0,0
+owned_overwrite,8,scripted,1,1,0,,1,1,0.00042029202450066805,2,0,0
+owned_overwrite,9,scripted,1,1,0,,1,1,0.0004025829257443547,2,0,0
+owned_overwrite,10,scripted,1,1,0,,1,1,0.00040808296762406826,2,0,0
+owned_overwrite,11,scripted,1,1,0,,1,1,0.0004058330086991191,2,0,0
+owned_overwrite,12,scripted,1,1,0,,1,1,0.0004214999498799443,2,0,0
+owned_overwrite,13,scripted,1,1,0,,1,1,0.00042291602585464716,2,0,0
+owned_overwrite,14,scripted,1,1,0,,1,1,0.00043233297765254974,2,0,0
+owned_overwrite,15,scripted,1,1,0,,1,1,0.00044095900375396013,2,0,0
+owned_overwrite,16,scripted,1,1,0,,1,1,0.0004315410042181611,2,0,0
+owned_overwrite,17,scripted,1,1,0,,1,1,0.0004010839620605111,2,0,0
+owned_overwrite,18,scripted,1,1,0,,1,1,0.000411874963901937,2,0,0
+owned_overwrite,19,scripted,1,1,0,,1,1,0.0004175830399617553,2,0,0
+owned_overwrite,20,scripted,1,1,0,,1,1,0.0004294170066714287,2,0,0
+owned_overwrite,21,scripted,1,1,0,,1,1,0.00043604103848338127,2,0,0
+owned_overwrite,22,scripted,1,1,0,,1,1,0.0004279159475117922,2,0,0
+owned_overwrite,23,scripted,1,1,0,,1,1,0.0004307919880375266,2,0,0
+owned_overwrite,24,scripted,1,1,0,,1,1,0.0003982499474659562,2,0,0
+owned_overwrite,25,scripted,1,1,0,,1,1,0.0004081249935552478,2,0,0
+owned_overwrite,26,scripted,1,1,0,,1,1,0.0003999589243903756,2,0,0
+owned_overwrite,27,scripted,1,1,0,,1,1,0.0003993329592049122,2,0,0
+owned_overwrite,28,scripted,1,1,0,,1,1,0.00039974995888769627,2,0,0
+owned_overwrite,29,scripted,1,1,0,,1,1,0.00045241694897413254,2,0,0
+owned_creation,0,scripted,1,1,0,,1,1,0.00044650002382695675,2,0,0
+owned_creation,1,scripted,1,1,0,,1,1,0.00038950005546212196,2,0,0
+owned_creation,2,scripted,1,1,0,,1,1,0.0003988329553976655,2,0,0
+owned_creation,3,scripted,1,1,0,,1,1,0.0005152500234544277,2,0,0
+owned_creation,4,scripted,1,1,0,,1,1,0.0004174590576440096,2,0,0
+owned_creation,5,scripted,1,1,0,,1,1,0.00046733301132917404,2,0,0
+owned_creation,6,scripted,1,1,0,,1,1,0.0004260001005604863,2,0,0
+owned_creation,7,scripted,1,1,0,,1,1,0.0003879170399159193,2,0,0
+owned_creation,8,scripted,1,1,0,,1,1,0.00042079202830791473,2,0,0
+owned_creation,9,scripted,1,1,0,,1,1,0.00038704206235706806,2,0,0
+owned_creation,10,scripted,1,1,0,,1,1,0.00039299996569752693,2,0,0
+owned_creation,11,scripted,1,1,0,,1,1,0.00039720803033560514,2,0,0
+owned_creation,12,scripted,1,1,0,,1,1,0.00039041705895215273,2,0,0
+owned_creation,13,scripted,1,1,0,,1,1,0.0003997910534963012,2,0,0
+owned_creation,14,scripted,1,1,0,,1,1,0.00038054201286286116,2,0,0
+owned_creation,15,scripted,1,1,0,,1,1,0.0003826249158009887,2,0,0
+owned_creation,16,scripted,1,1,0,,1,1,0.0003862910671159625,2,0,0
+owned_creation,17,scripted,1,1,0,,1,1,0.00039187492802739143,2,0,0
+owned_creation,18,scripted,1,1,0,,1,1,0.0003934999695047736,2,0,0
+owned_creation,19,scripted,1,1,0,,1,1,0.0003821250284090638,2,0,0
+owned_creation,20,scripted,1,1,0,,1,1,0.0003891660599038005,2,0,0
+owned_creation,21,scripted,1,1,0,,1,1,0.0003897499991580844,2,0,0
+owned_creation,22,scripted,1,1,0,,1,1,0.0003931670216843486,2,0,0
+owned_creation,23,scripted,1,1,0,,1,1,0.0003777500241994858,2,0,0
+owned_creation,24,scripted,1,1,0,,1,1,0.00038970797322690487,2,0,0
+owned_creation,25,scripted,1,1,0,,1,1,0.00043174996972084045,2,0,0
+owned_creation,26,scripted,1,1,0,,1,1,0.0004872919525951147,2,0,0
+owned_creation,27,scripted,1,1,0,,1,1,0.00046929100062698126,2,0,0
+owned_creation,28,scripted,1,1,0,,1,1,0.00044283398892730474,2,0,0
+owned_creation,29,scripted,1,1,0,,1,1,0.0004594159545376897,2,0,0
+external_file_edit,0,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.0002046659355983138,0,0,1
+external_file_edit,1,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016337493434548378,0,0,1
+external_file_edit,2,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016487506218254566,0,0,1
+external_file_edit,3,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016608298756182194,0,0,1
+external_file_edit,4,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015458301641047,0,0,1
+external_file_edit,5,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015529198572039604,0,0,1
+external_file_edit,6,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015429197810590267,0,0,1
+external_file_edit,7,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015316694043576717,0,0,1
+external_file_edit,8,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015358405653387308,0,0,1
+external_file_edit,9,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.0001538749784231186,0,0,1
+external_file_edit,10,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015320803504437208,0,0,1
+external_file_edit,11,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015458289999514818,0,0,1
+external_file_edit,12,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015220895875245333,0,0,1
+external_file_edit,13,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015233305748552084,0,0,1
+external_file_edit,14,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015366601292043924,0,0,1
+external_file_edit,15,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00015304097905755043,0,0,1
+external_file_edit,16,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.0001533330651000142,0,0,1
+external_file_edit,17,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00018341699615120888,0,0,1
+external_file_edit,18,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00018616602756083012,0,0,1
+external_file_edit,19,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.0001716669648885727,0,0,1
+external_file_edit,20,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016554200556129217,0,0,1
+external_file_edit,21,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016441603656858206,0,0,1
+external_file_edit,22,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016254198271781206,0,0,1
+external_file_edit,23,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.0001637920504435897,0,0,1
+external_file_edit,24,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016095791943371296,0,0,1
+external_file_edit,25,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.0001639999682083726,0,0,1
+external_file_edit,26,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016141601372510195,0,0,1
+external_file_edit,27,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.0001587079605087638,0,0,1
+external_file_edit,28,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00016816600691527128,0,0,1
+external_file_edit,29,scripted,1,1,1,external file conflict; recovery requires reconciliation,0,1,0.00018333294428884983,0,0,1
+external_status_edit,0,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,8.041039109230042e-06,0,1,0
+external_status_edit,1,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.958951078355312e-06,0,1,0
+external_status_edit,2,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,6.457907147705555e-06,0,1,0
+external_status_edit,3,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,6.458023563027382e-06,0,1,0
+external_status_edit,4,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.332985892891884e-06,0,1,0
+external_status_edit,5,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.417037755250931e-06,0,1,0
+external_status_edit,6,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.5409036576747894e-06,0,1,0
+external_status_edit,7,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.875008016824722e-06,0,1,0
+external_status_edit,8,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.042064003646374e-06,0,1,0
+external_status_edit,9,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.00003807246685e-06,0,1,0
+external_status_edit,10,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.917033948004246e-06,0,1,0
+external_status_edit,11,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.084089934825897e-06,0,1,0
+external_status_edit,12,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.999921657145023e-06,0,1,0
+external_status_edit,13,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.875008016824722e-06,0,1,0
+external_status_edit,14,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.292007699608803e-06,0,1,0
+external_status_edit,15,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.042064003646374e-06,0,1,0
+external_status_edit,16,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.292007699608803e-06,0,1,0
+external_status_edit,17,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.207955837249756e-06,0,1,0
+external_status_edit,18,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.042064003646374e-06,0,1,0
+external_status_edit,19,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.958943463861942e-06,0,1,0
+external_status_edit,20,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.832982085645199e-06,0,1,0
+external_status_edit,21,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.792003892362118e-06,0,1,0
+external_status_edit,22,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.875008016824722e-06,0,1,0
+external_status_edit,23,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.124951712787151e-06,0,1,0
+external_status_edit,24,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.917033948004246e-06,0,1,0
+external_status_edit,25,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.959059879183769e-06,0,1,0
+external_status_edit,26,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,5.00003807246685e-06,0,1,0
+external_status_edit,27,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.833098500967026e-06,0,1,0
+external_status_edit,28,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.958943463861942e-06,0,1,0
+external_status_edit,29,scripted,1,1,1,compensation conflict; recovery requires reconciliation,0,1,4.958012141287327e-06,0,1,0

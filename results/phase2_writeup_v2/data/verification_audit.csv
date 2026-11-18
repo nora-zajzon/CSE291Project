@@ -1,0 +1,11 @@
+source_dir,method,true_positive,false_positive,missed_fault,true_negative,false_positive_rate,miss_rate
+results/phase2_v2_llm_early_c12,verify_rule,50,0,0,206,0.0,0.0
+results/phase2_v2_llm_early_c6,verify_rule,50,0,0,180,0.0,0.0
+results/phase2_v2_llm_late_c12,verify_rule,50,0,0,206,0.0,0.0
+results/phase2_v2_llm_late_c6,verify_rule,50,0,0,180,0.0,0.0
+results/phase2_v2_llm_uncached,verify_llm,1,0,1,6,0.0,0.5
+results/phase2_v2_llm_uncached,verify_rule,2,0,0,7,0.0,0.0
+results/phase2_v2_scripted_final_early_n12,verify_rule,796,0,0,2642,0.0,0.0
+results/phase2_v2_scripted_final_early_n8,verify_rule,796,0,0,2554,0.0,0.0
+results/phase2_v2_scripted_final_late_n12,verify_rule,796,0,0,2642,0.0,0.0
+results/phase2_v2_scripted_final_late_n8,verify_rule,796,0,0,2554,0.0,0.0

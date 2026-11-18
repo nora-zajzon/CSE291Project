@@ -1,0 +1,8 @@
+study_role,backend,metric_version,model,temperature,detection,shape,total_stage_budget,total_llm_budget,fault_class,method,actions_changed,outcome_changed,success_mean,success_size,strict_recovered_mean,strict_recovered_size,retained_fraction_mean,retained_fraction_size
+timing_validation,ollama,2.0,qwen2.5:7b-instruct,0.3,before_tools,branched,12,12,accidental,no_recovery,1,1,0.0,2,0.0,2,0.0,2
+timing_validation,ollama,2.0,qwen2.5:7b-instruct,0.3,before_tools,branched,12,12,accidental,restart_compensate,1,1,1.0,2,1.0,2,0.0,2
+timing_validation,ollama,2.0,qwen2.5:7b-instruct,0.3,before_tools,branched,12,12,accidental,restart_snapshot,1,1,1.0,2,1.0,2,0.0,2
+timing_validation,ollama,2.0,qwen2.5:7b-instruct,0.3,before_tools,branched,12,12,accidental,selective_values,1,1,1.0,2,1.0,2,0.5,2
+timing_validation,ollama,2.0,qwen2.5:7b-instruct,0.3,before_tools,branched,12,12,accidental,selective_versions,1,1,1.0,2,1.0,2,0.5,2
+timing_validation,ollama,2.0,qwen2.5:7b-instruct,0.3,before_tools,branched,12,12,accidental,verify_llm,1,1,0.5,2,0.5,2,0.0,2
+timing_validation,ollama,2.0,qwen2.5:7b-instruct,0.3,before_tools,branched,12,12,accidental,verify_rule,1,1,1.0,2,1.0,2,0.0,2

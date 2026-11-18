@@ -1,0 +1,17 @@
+{
+  "specification": "Phase 1 rule checks plus completed-order empty-plan semantics; not a general adversarial detector",
+  "unit": "completed intermediate-result checks; budget-aborted/unreached checks are not silently classified as negatives",
+  "decisions": 3438,
+  "results": [
+    {
+      "method": "verify_rule",
+      "true_positive": 796,
+      "false_positive": 0,
+      "missed_fault": 0,
+      "true_negative": 2642,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.0
+    }
+  ],
+  "interpretation": "Rule agreement is by construction, not independent detector validation; LLM decisions are compared to this finite handwritten specification."
+}

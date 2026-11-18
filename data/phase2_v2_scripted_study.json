@@ -1,0 +1,71 @@
+{
+  "selection": "Task types selected before final Phase 2 outcomes; T08 had prior Phase 1 upsell propagation evidence.",
+  "units": "Tasks and seeds are repeated across methods and budgets, not independent condition rows.",
+  "scope": "LLM primary cohort is four tasks/two seeds/one model; uncached validation is two tasks/one additional seed.",
+  "jobs": [
+    {
+      "name": "scripted_late_n12",
+      "argv": [
+        "--backend",
+        "scripted",
+        "--detection",
+        "after_effects",
+        "--total-stage-budget",
+        "12",
+        "--total-llm-budget",
+        "12",
+        "--out",
+        "results/phase2_v2_scripted_final_late_n12",
+        "--resume"
+      ]
+    },
+    {
+      "name": "scripted_early_n12",
+      "argv": [
+        "--backend",
+        "scripted",
+        "--detection",
+        "before_tools",
+        "--total-stage-budget",
+        "12",
+        "--total-llm-budget",
+        "12",
+        "--out",
+        "results/phase2_v2_scripted_final_early_n12",
+        "--resume"
+      ]
+    },
+    {
+      "name": "scripted_late_n8",
+      "argv": [
+        "--backend",
+        "scripted",
+        "--detection",
+        "after_effects",
+        "--total-stage-budget",
+        "8",
+        "--total-llm-budget",
+        "12",
+        "--out",
+        "results/phase2_v2_scripted_final_late_n8",
+        "--resume"
+      ]
+    },
+    {
+      "name": "scripted_early_n8",
+      "argv": [
+        "--backend",
+        "scripted",
+        "--detection",
+        "before_tools",
+        "--total-stage-budget",
+        "8",
+        "--total-llm-budget",
+        "12",
+        "--out",
+        "results/phase2_v2_scripted_final_early_n8",
+        "--resume"
+      ]
+    }
+  ]
+}

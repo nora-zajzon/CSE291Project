@@ -1,0 +1,3 @@
+task_id,shape,seed,backend,success,aborted,llm_calls,prompt_tokens,completion_tokens,tokens,model_service_s,cache_hits,uncached_model_service_s,tracking_s,latency_s,wall_s
+T08,branched,2,ollama,1,,4,1672,596,2268,28.688651876989752,0,28.688651876989752,0.0006607919931411743,28.690021500107832,28.690021500107832
+T12,branched,2,ollama,1,,4,1872,766,2638,29.923080248991027,0,29.923080248991027,0.0008972522336989641,29.92476650001481,29.92476650001481
