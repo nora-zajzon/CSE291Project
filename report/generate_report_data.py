@@ -159,6 +159,8 @@ Method & Safe (\%) & Calls & Tokens & Safe (\%) & Calls & Tokens\\
 '''
     (OUT / 'budget_table.tex').write_text(header + '\n'.join(lines) + '\n' +
                                         r'\bottomrule' + '\n' + r'\end{tabular}' + '\n')
+    from confirmatory_report_data import augment
+    extra_figures=augment(ROOT,read)
     for name in ['report/final_report.tex', 'report/references.bib',
                  'results/phase2_v2_llm_late_c12/meta.json',
                  'results/phase2_v2_llm_uncached/meta.json',
@@ -173,10 +175,11 @@ Method & Safe (\%) & Calls & Tokens & Safe (\%) & Calls & Tokens\\
         read('results/phase2_writeup_v2/figures/' + name + '.pdf')
     version = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     (OUT / 'report_sources.json').write_text(json.dumps(dict(
-        artifact_commit=version, source_sha256=SOURCES,
+        git_head_at_generation=version, source_sha256=SOURCES,
+        version_scope='HEAD is the base at generation; exact hashes identify included source/data, including uncommitted authorized changes.',
         generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         units='Paired task/fault/seed/configuration cases, not independent task samples.',
-        caveat='Existing tasks informed development; no disjoint held-out task split or true cold-start study is claimed.'
+        caveat='Development evidence is separate from a frozen within-family instance holdout. Process-cold timing retains OS file/kernel caches; no machine-cold or unseen-family claim.'
     ), indent=2) + '\n')
     bundle = ROOT / 'output' / 'pdf' / 'final_report_source.zip'
     bundle.parent.mkdir(parents=True, exist_ok=True)
@@ -188,6 +191,8 @@ Method & Safe (\%) & Calls & Tokens & Safe (\%) & Calls & Tokens\\
                 archive.write(source, 'generated/' + source.name)
         for name in figures:
             archive.write(ROOT / 'results/phase2_writeup_v2/figures' / (name + '.pdf'), 'figures/' + name + '.pdf')
+        for source,name in extra_figures:
+            archive.write(source,name)
     print(f'Generated report tables, metrics and evidence hashes in {OUT}')
 
 

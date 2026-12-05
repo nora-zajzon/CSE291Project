@@ -25,3 +25,4 @@ output/pdf/*.blg
 output/pdf/*.fdb_latexmk
 output/pdf/*.fls
 output/pdf/*.out
+results/phase2_confirmatory/**/traces/

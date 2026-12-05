@@ -48,6 +48,10 @@ def main(argv=None):
     p.add_argument('--backend', choices=['scripted', 'ollama', 'openai'], default='scripted')
     p.add_argument('--model', default='qwen2.5:7b-instruct')
     p.add_argument('--base-url', default='http://localhost:8000/v1')
+    p.add_argument('--ollama-host', default='http://localhost:11434')
+    p.add_argument('--study-role', help='explicit cohort label, without changing recovery behavior')
+    p.add_argument('--num-ctx', type=int, default=8192)
+    p.add_argument('--request-timeout', type=float, default=180)
     p.add_argument('--tasks', default='data/tasks.json')
     p.add_argument('--task-ids', default='')
     p.add_argument('--tasks-limit', type=int, default=0)
@@ -94,6 +98,8 @@ def main(argv=None):
                     oracle='published faulty artifact ID, no clean answer supplied to recovery',
                     budget_scope='per-attempt caps plus optional total caps covering initial + recovery; verifier retries share one total cap',
                     state_scope='simulated database and prompt artifacts; real file restoration tested separately')
+    metadata['study_role'] = a.study_role or ('timing_validation' if a.no_cache else
+        'verifier_extension' if 'verify_llm' in methods else 'primary')
     if a.resume and (out / 'meta.json').exists():
         previous = json.loads((out / 'meta.json').read_text())
         if previous.get('config') != config or previous.get('source_sha256') != sources:
@@ -105,8 +111,8 @@ def main(argv=None):
                 archive.add(source, arcname=source)
     if a.backend == 'ollama':
         try:
-            metadata['ollama_version'] = requests.get('http://localhost:11434/api/version', timeout=5).json()
-            metadata['ollama_models'] = requests.get('http://localhost:11434/api/tags', timeout=5).json()
+            metadata['ollama_version'] = requests.get(a.ollama_host.rstrip('/')+'/api/version', timeout=5).json()
+            metadata['ollama_models'] = requests.get(a.ollama_host.rstrip('/')+'/api/tags', timeout=5).json()
         except requests.RequestException as exc:
             p.error(f'Ollama unavailable: {exc}')
     (out / 'meta.json').write_text(json.dumps(metadata, indent=2) + '\n')
@@ -135,8 +141,9 @@ def main(argv=None):
         if a.backend != 'scripted':
             cache = a.cache_path or str(out / 'model_cache.jsonl')
             kw = dict(model=a.model, seed=seed, temperature=a.temperature,
+                      num_ctx=a.num_ctx, timeout_s=a.request_timeout,
                       cache_path=None if a.no_cache else cache)
-            llm = (OllamaClient(**kw) if a.backend == 'ollama' else
+            llm = (OllamaClient(host=a.ollama_host, **kw) if a.backend == 'ollama' else
                    OpenAICompatClient(base_url=a.base_url, api_key=os.getenv('OPENAI_API_KEY', 'none'), **kw))
         def factory():
             client = BudgetLLM(llm, a.max_llm_calls) if llm else None

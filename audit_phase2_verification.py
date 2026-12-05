@@ -27,23 +27,25 @@ from masrec.world import World, digest
 def events_for(root):
     directory = root / 'traces'
     if directory.exists():
-        for path in sorted(directory.glob('*.jsonl.gz')):
+        for path in sorted(directory.rglob('*.jsonl.gz')):
             if '__verify_' not in path.name:
                 continue
-            yield path.name, gzip.decompress(path.read_bytes()).decode()
+            yield str(path.relative_to(directory)), gzip.decompress(path.read_bytes()).decode()
     else:
         with tarfile.open(root / 'traces.tar.gz') as archive:
             for member in archive.getmembers():
                 if member.name.endswith('.jsonl.gz') and '__verify_' in member.name:
-                    yield Path(member.name).name, gzip.decompress(archive.extractfile(member).read()).decode()
+                    yield str(Path(member.name).relative_to('traces')), gzip.decompress(archive.extractfile(member).read()).decode()
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('directory')
+    p.add_argument('--tasks',help='task dataset; defaults to the completed run metadata or data/tasks.json')
     a=p.parse_args()
     root=Path(a.directory)
-    tasks={t['task_id']:t for t in load_tasks('data/tasks.json')}
+    meta=json.loads((root/'meta.json').read_text()) if (root/'meta.json').exists() else {}
+    tasks={t['task_id']:t for t in load_tasks(a.tasks or meta.get('tasks','data/tasks.json'))}
     rows=[]
     for name,text in events_for(root):
         events=[json.loads(line) for line in text.splitlines()]
