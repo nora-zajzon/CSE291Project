@@ -162,6 +162,22 @@ actually changed behavior; ignored messages are controls, not evidence of robust
 agents do not interpret malicious notes, and any LLM refusal result applies only to the tested cases.
 No general guarantee against arbitrary malicious agents is claimed.
 
+### Final report
+
+The report source is `report/final_report.tex`, with references in `report/references.bib`.
+Its tables, numeric macros, seed breakdowns, and evidence hashes are generated from the saved
+experiment data. The PDF is `output/pdf/final_report.pdf`; `output/pdf/final_report_source.zip`
+contains portable LaTeX sources, computed tables, and figures for an editor such as Overleaf.
+
+```bash
+.venv/bin/python report/generate_report_data.py
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=../output/pdf report/final_report.tex
+```
+
+The report distinguishes controlled evaluation from a disjoint held-out workload, uncached
+steady-state timing from true cold starts, and safe conflict handling from task completion.
+It documents the remaining experimental limits rather than treating them as completed work.
+
 ## Layout
 
 | Path | What it is |

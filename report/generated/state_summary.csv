@@ -1,0 +1,7 @@
+,safe_handling,safe_handling,task_correctness,task_correctness,recovery_wall_s,recovery_wall_s
+,mean,size,mean,size,mean,size
+case,,,,,,
+external_file_edit,1.0,30,0.0,30,0.00016300959202145666,30
+external_status_edit,1.0,30,0.0,30,5.269539542496204e-06,30
+owned_creation,1.0,30,1.0,30,0.00041280414443458334,30
+owned_overwrite,1.0,30,1.0,30,0.00042210414540018,30

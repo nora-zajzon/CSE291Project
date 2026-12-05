@@ -18,3 +18,10 @@ results/phase2_v2_scripted_early_n*/
 results/phase2_v2_scripted_late_n*/
 results/phase2_v2_overhead/
 results/phase2_v2_state_cases/
+# Rebuildable LaTeX intermediates; keep the report source and final PDF.
+output/pdf/*.aux
+output/pdf/*.bbl
+output/pdf/*.blg
+output/pdf/*.fdb_latexmk
+output/pdf/*.fls
+output/pdf/*.out

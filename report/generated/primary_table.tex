@@ -1,0 +1,14 @@
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Early recovery} & \multicolumn{3}{c}{Late recovery}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Safe (\%) & Calls & Tokens & Safe (\%) & Calls & Tokens\\
+\midrule
+No recovery & 56.0 & 4.00 & 2369 & 48.3 & 4.00 & 2362 \\
+Snapshot restart & 84.0 & 8.00 & 4729 & 13.8 & 8.00 & 4717 \\
+Compensation restart & 100.0 & 8.00 & 4721 & 34.5 & 7.93 & 4575 \\
+Selective (versions) & 100.0 & 6.44 & 4179 & 34.5 & 7.93 & 4575 \\
+Selective (values) & 100.0 & 6.44 & 4179 & 34.5 & 7.52 & 4356 \\
+Verify rules & 100.0 & 5.48 & 3178 & 100.0 & 5.83 & 3380 \\
+\bottomrule
+\end{tabular*}

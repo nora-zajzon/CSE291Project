@@ -1,0 +1,27 @@
+{
+  "artifact_commit": "8e59027e28c35c15d66f0e22e7721cc60ba2a597",
+  "source_sha256": {
+    "results/phase2_writeup_v2/data/applied_cases.csv": "ff81ea8d5a63a652acd45b6af876ac52c3a969f1a9511f4c2ed2c4a330c65bcc",
+    "results/phase2_writeup_v2/data/runs.csv": "4137b5d36c76cad28cf999ff71beca289ec263eeefb4e54d04005826cbce5d86",
+    "results/phase2_writeup_v2/data/all_source_rows.csv": "50032cc8303f33c6639ec1bc48865e5932c4874e54f12db03fb8c32df16eb9a7",
+    "results/phase2_writeup_v2/data/overhead_pairs.csv": "acd2af799d316e0da0e3f582cf29d7bc153ffc32de5ac547042818fbf133079c",
+    "results/phase2_writeup_v2/data/state_case_samples.csv": "7ffc67c8dbe423ecb99652a42dd8445d7a977e6269c1d7ce459a43d3320306d4",
+    "results/phase2_writeup_v2/data/verification_audit.csv": "2bbcc08b5b88b8728d1dfdc56fa647524365fd2767a54204545d91b9097c0af7",
+    "results/qwen7b/runs.csv": "40f02b93a55c5eaf949654163fae8fc8f18109eb80ef2b50d43a4347ac917bcb",
+    "results/qwen7b_adv/runs.csv": "91a3eb2f09b420be7e2b236013fe2af01ae3eb8fd1bc6935172c43f6daa22c87",
+    "report/final_report.tex": "12641d989a73dd565967a662eb1f2de0abd26da5fa764980b240120cd61a7cb0",
+    "report/references.bib": "2609d9725cc7727c4c12e862cc4e3e2e880534c8ac172559a3cd3400e282ab53",
+    "results/phase2_v2_llm_late_c12/meta.json": "566f189e15eac6349181ed72aec55dd65044146e47d94c283ad9a6860771c72f",
+    "results/phase2_v2_llm_uncached/meta.json": "61a442570cfc09feda9e369dc45de553ae23de8113c25f99902f617209b0411a",
+    "results/phase2_writeup_v2/environment.json": "efd70ca1a04f580a868aa80972a557a4123f8eebaad3e43a9f7428efa9ea43d4",
+    "results/phase2_writeup_v2/case_studies.json": "4a9f34aaf150a45dbd106a824368e38885176c3c89c085f824b101132af4ad66",
+    "results/taubench_llm_grounded/meta_faults.json": "522e278a55361f8bc27fc78d13920cc42be63233cad3648c2a426b5e24047062",
+    "results/taubench_llm_grounded/runtime.json": "3373931baf3d29dc7719c5396fe6be2a3868d26018a5fbd5a5cbe354b0b17eb9",
+    "results/phase2_writeup_v2/figures/ollama_primary_after_effects_n12_c12_strict_recovered.pdf": "eeffbed4253d9e77da904c4c594d18cd264e3809fba9086b04e5a82f28d8b62e",
+    "results/phase2_writeup_v2/figures/ollama_primary_before_tools_branched_accidental_budget.pdf": "f49305ed3e5ad490ec8ec53cab5627c001638f814707e4078df0de9eb429fde9",
+    "results/phase2_writeup_v2/figures/provenance_overhead.pdf": "04c1e63b6e55ce55b48c47a667d5aed1f8304c19f9ffbb967f9328c7a0085a2d"
+  },
+  "generator_sha256": "7dfc2799960a13d9bd5b9ab4863738a771e543bc4097cecfdfd5e8fc4d48cabd",
+  "units": "Paired task/fault/seed/configuration cases, not independent task samples.",
+  "caveat": "Existing tasks informed development; no disjoint held-out task split or true cold-start study is claimed."
+}
