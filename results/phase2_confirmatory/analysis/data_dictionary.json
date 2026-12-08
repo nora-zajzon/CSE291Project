@@ -1,0 +1,30 @@
+{
+  "units": "Repeated task/fault/seed/budget/method conditions; not independent task samples.",
+  "scopes": {
+    "all_assigned": "Every declared case, including unreached hooks and natural failures.",
+    "applied": "Fault applied in common unverified trajectory and oracle artifact available.",
+    "propagating": "Common-applied cases with changed no-recovery actions or outcome."
+  },
+  "fields": {
+    "strict_recovered": "Completed correct task plus programmatic physical-history safety audit.",
+    "success": "Final simulated database correctness; insufficient for safe recovery.",
+    "optimal": "Existing phase-specific shipment-count optimality diagnostic; separate from physical-history safety.",
+    "recomputed_stages": "Distinct agent nodes evaluated more than once, including verification retries.",
+    "reexecuted_stage_evaluations": "All agent evaluations beyond the first evaluation of each node.",
+    "node_evaluations": "All DAG evaluations, including deterministic merges; subject to the total node cap.",
+    "retained_valid_stages": "Agent stages reused after validating context, parents and observed current values.",
+    "specification_valid_retained": "Reused agent outputs passing an offline strict current-world schema/factual or plan/call specification check. Not provided to recovery.",
+    "specification_invalid_retained": "Consumed reused outputs failing that offline specification, despite matching recorded provenance; includes unflagged natural errors and stricter-than-task-output schema checks.",
+    "specification_valid_retained_fraction": "Offline specification-valid reused agent stages divided by all agent stages in the graph (three chain or four branched).",
+    "llm_calls": "Logical actual requests, including JSON repair and verifier requests; cache hits charged.",
+    "tokens": "Total prompt plus completion tokens; cached requests retain original usage.",
+    "recovery_latency_s": "Measured recovery execution and restoration; cached inference is not cold elapsed time.",
+    "tracking_total_s": "Provenance instrumentation and reuse validation; export reported separately.",
+    "latency_s": "Observed execution plus charged original cached service and simulated waits.",
+    "whole_trial_wall_s": "Corrective uncached cohort: direct UTC elapsed for actual method trial, including trace output.",
+    "setup_wall_s": "UTC attempt start to method start: server readiness, optional preload/warm-up, metadata and scripted diagnostics.",
+    "startup_to_completed_trial_s": "Direct UTC attempt start to method/trace completion, including setup/prechecks and excluding server shutdown.",
+    "model_load_s": "Sum of backend-reported load durations for actual trial requests."
+  },
+  "variability": "Per-seed SD/ranges are conditional on this workload; no row-independent population confidence interval."
+}

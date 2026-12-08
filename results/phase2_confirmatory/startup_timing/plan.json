@@ -1,0 +1,218 @@
+[
+  {
+    "task_id": "H05",
+    "seed": 21,
+    "method": "verify_rule",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H05",
+    "seed": 22,
+    "method": "selective_values",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 22,
+    "method": "verify_rule",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 22,
+    "method": "selective_values",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 20,
+    "method": "verify_rule",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H05",
+    "seed": 20,
+    "method": "restart_compensate",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 20,
+    "method": "restart_compensate",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 22,
+    "method": "restart_compensate",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H02",
+    "seed": 21,
+    "method": "selective_values",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 21,
+    "method": "restart_compensate",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H05",
+    "seed": 20,
+    "method": "restart_compensate",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H02",
+    "seed": 21,
+    "method": "selective_values",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 22,
+    "method": "restart_compensate",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 22,
+    "method": "selective_values",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 21,
+    "method": "selective_values",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 20,
+    "method": "selective_values",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 20,
+    "method": "selective_values",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 20,
+    "method": "verify_rule",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H05",
+    "seed": 22,
+    "method": "verify_rule",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H02",
+    "seed": 21,
+    "method": "verify_rule",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H05",
+    "seed": 20,
+    "method": "selective_values",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 21,
+    "method": "restart_compensate",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 21,
+    "method": "verify_rule",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H02",
+    "seed": 21,
+    "method": "verify_rule",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H02",
+    "seed": 21,
+    "method": "restart_compensate",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H02",
+    "seed": 22,
+    "method": "verify_rule",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 21,
+    "method": "selective_values",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 22,
+    "method": "verify_rule",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 20,
+    "method": "selective_values",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H05",
+    "seed": 22,
+    "method": "selective_values",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H05",
+    "seed": 21,
+    "method": "restart_compensate",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 22,
+    "method": "restart_compensate",
+    "start_state": "process_cold"
+  },
+  {
+    "task_id": "H02",
+    "seed": 20,
+    "method": "verify_rule",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 20,
+    "method": "verify_rule",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H02",
+    "seed": 20,
+    "method": "restart_compensate",
+    "start_state": "resident_warm"
+  },
+  {
+    "task_id": "H05",
+    "seed": 22,
+    "method": "restart_compensate",
+    "start_state": "resident_warm"
+  }
+]

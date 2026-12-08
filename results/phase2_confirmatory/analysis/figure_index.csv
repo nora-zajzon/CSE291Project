@@ -1,0 +1,5 @@
+figure,pdf,png,data
+heldout_budget,figures/heldout_budget.pdf,figures/heldout_budget.png,data/heldout_budget.csv
+heldout_late_safety,figures/heldout_late_safety.pdf,figures/heldout_late_safety.png,data/heldout_late_safety.csv
+heldout_seed_variation,figures/heldout_seed_variation.pdf,figures/heldout_seed_variation.png,data/heldout_seed_variation.csv
+startup_timing,figures/startup_timing.pdf,figures/startup_timing.png,data/startup_timing.csv

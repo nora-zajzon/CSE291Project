@@ -1,0 +1,2 @@
+method,true_positive,false_positive,missed_fault,true_negative,false_positive_rate,miss_rate
+verify_rule,12,0,0,42,0.0,0.0

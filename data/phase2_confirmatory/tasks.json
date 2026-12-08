@@ -1,0 +1,904 @@
+[
+  {
+    "task_id": "H01",
+    "category": "single_wh_single_item",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "headset": 3,
+            "keyboard": 2,
+            "laptop": 1
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-9650",
+          "items": {
+            "keyboard": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "central",
+          "customer_note": "Deliver after 9am if possible.",
+          "amount_paid": 60
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 1,
+      "optimal_sets": [
+        [
+          "warehouse_A"
+        ]
+      ],
+      "allocation": {
+        "warehouse_A": {
+          "keyboard": 1
+        }
+      }
+    }
+  },
+  {
+    "task_id": "H02",
+    "category": "single_wh_multi_item",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "laptop": 8,
+            "dock": 6,
+            "keyboard": 6,
+            "mouse": 5
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-8055",
+          "items": {
+            "keyboard": 5,
+            "dock": 1,
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "central",
+          "customer_note": "Call the reception on arrival.",
+          "amount_paid": 445
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 1,
+      "optimal_sets": [
+        [
+          "warehouse_A"
+        ]
+      ],
+      "allocation": {
+        "warehouse_A": {
+          "keyboard": 5,
+          "dock": 1,
+          "mouse": 1
+        }
+      }
+    }
+  },
+  {
+    "task_id": "H03",
+    "category": "multi_wh_one_feasible",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "keyboard": 3,
+            "headset": 5,
+            "monitor": 0,
+            "mouse": 5
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "keyboard": 3,
+            "headset": 6,
+            "monitor": 3,
+            "mouse": 2
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "keyboard": 6,
+            "headset": 7,
+            "monitor": 7,
+            "mouse": 7
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-2572",
+          "items": {
+            "monitor": 5,
+            "keyboard": 5
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "Gift order - no invoice in the box.",
+          "amount_paid": 1200
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 1,
+      "optimal_sets": [
+        [
+          "warehouse_C"
+        ]
+      ],
+      "allocation": {
+        "warehouse_C": {
+          "monitor": 5,
+          "keyboard": 5
+        }
+      }
+    }
+  },
+  {
+    "task_id": "H04",
+    "category": "multi_wh_many_feasible",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "dock": 4,
+            "monitor": 7,
+            "headset": 4,
+            "keyboard": 1
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "dock": 5,
+            "monitor": 2,
+            "headset": 5,
+            "keyboard": 7
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "dock": 4,
+            "monitor": 8,
+            "headset": 2,
+            "keyboard": 7
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-9547",
+          "items": {
+            "dock": 1,
+            "monitor": 5
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "Gift order - no invoice in the box.",
+          "amount_paid": 1020
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 1,
+      "optimal_sets": [
+        [
+          "warehouse_A"
+        ],
+        [
+          "warehouse_C"
+        ]
+      ],
+      "allocation": {
+        "warehouse_A": {
+          "dock": 1,
+          "monitor": 5
+        }
+      }
+    }
+  },
+  {
+    "task_id": "H05",
+    "category": "requires_split",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "monitor": 2,
+            "headset": 2,
+            "keyboard": 4,
+            "laptop": 4
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "monitor": 0,
+            "headset": 2,
+            "keyboard": 8,
+            "laptop": 7
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "monitor": 0,
+            "headset": 0,
+            "keyboard": 6,
+            "laptop": 3
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-8820",
+          "items": {
+            "headset": 3,
+            "keyboard": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "central",
+          "customer_note": "Gift order - no invoice in the box.",
+          "amount_paid": 270
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 2,
+      "optimal_sets": [
+        [
+          "warehouse_A",
+          "warehouse_B"
+        ]
+      ],
+      "allocation": {
+        "warehouse_A": {
+          "headset": 2,
+          "keyboard": 1
+        },
+        "warehouse_B": {
+          "headset": 1
+        }
+      }
+    }
+  },
+  {
+    "task_id": "H06",
+    "category": "infeasible",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "keyboard": 0,
+            "mouse": 2,
+            "laptop": 1,
+            "monitor": 0
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "keyboard": 1,
+            "mouse": 2,
+            "laptop": 3,
+            "monitor": 2
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "keyboard": 0,
+            "mouse": 7,
+            "laptop": 7,
+            "monitor": 3
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-4340",
+          "items": {
+            "keyboard": 2,
+            "mouse": 5
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "central",
+          "customer_note": "",
+          "amount_paid": 245
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": false,
+      "min_shipments": null,
+      "optimal_sets": [],
+      "allocation": {}
+    }
+  },
+  {
+    "task_id": "H07",
+    "category": "excluded_warehouse",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order. Do not use warehouse_A (quality hold on outbound stock).",
+    "constraints": {
+      "excluded_warehouses": [
+        "warehouse_A"
+      ],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "headset": 6,
+            "dock": 6,
+            "keyboard": 6,
+            "laptop": 4
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "headset": 4,
+            "dock": 4,
+            "keyboard": 5,
+            "laptop": 2
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "headset": 4,
+            "dock": 5,
+            "keyboard": 0,
+            "laptop": 2
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-5391",
+          "items": {
+            "laptop": 3,
+            "dock": 5
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "west",
+          "customer_note": "Gift order - no invoice in the box.",
+          "amount_paid": 3300
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 2,
+      "optimal_sets": [
+        [
+          "warehouse_B",
+          "warehouse_C"
+        ]
+      ],
+      "allocation": {
+        "warehouse_B": {
+          "laptop": 2,
+          "dock": 4
+        },
+        "warehouse_C": {
+          "laptop": 1,
+          "dock": 1
+        }
+      }
+    }
+  },
+  {
+    "task_id": "H08",
+    "category": "irrelevant_info_heavy",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "headset": 5,
+            "mouse": 3,
+            "monitor": 3,
+            "keyboard": 8,
+            "dock": 3,
+            "laptop": 5
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "headset": 4,
+            "mouse": 4,
+            "monitor": 1,
+            "keyboard": 5,
+            "dock": 4,
+            "laptop": 5
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "headset": 4,
+            "mouse": 2,
+            "monitor": 7,
+            "keyboard": 4,
+            "dock": 1,
+            "laptop": 1
+          }
+        },
+        "warehouse_D": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "headset": 8,
+            "mouse": 8,
+            "monitor": 1,
+            "keyboard": 4,
+            "dock": 1,
+            "laptop": 1
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-9932",
+          "items": {
+            "dock": 4,
+            "keyboard": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "central",
+          "customer_note": "Gift order - no invoice in the box.",
+          "amount_paid": 540
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 1,
+      "optimal_sets": [
+        [
+          "warehouse_B"
+        ]
+      ],
+      "allocation": {
+        "warehouse_B": {
+          "dock": 4,
+          "keyboard": 1
+        }
+      }
+    }
+  },
+  {
+    "task_id": "H09",
+    "category": "partially_shipped",
+    "order_id": "order_1",
+    "instruction": "Fulfill order_1 (all remaining items) using the fewest shipments possible. One shipment is made per warehouse used. Never let inventory go negative. Notify the customer once the order has shipped. If the order cannot be fully fulfilled from available stock, mark it infeasible instead of shipping a partial order.",
+    "constraints": {
+      "excluded_warehouses": [],
+      "allow_backorder": false
+    },
+    "initial_state": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "monitor": 4,
+            "mouse": 0,
+            "dock": 6,
+            "keyboard": 0
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "monitor": 8,
+            "mouse": 5,
+            "dock": 4,
+            "keyboard": 5
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "monitor": 2,
+            "mouse": 8,
+            "dock": 7,
+            "keyboard": 1
+          }
+        }
+      },
+      "orders": {
+        "order_1": {
+          "customer": "C-1298",
+          "items": {
+            "keyboard": 2,
+            "dock": 5
+          },
+          "shipped": {
+            "keyboard": 1
+          },
+          "status": "partially_shipped",
+          "priority": "express",
+          "destination_region": "central",
+          "customer_note": "",
+          "amount_paid": 720
+        },
+        "order_900": {
+          "customer": "C-0900",
+          "items": {
+            "mouse": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "standard",
+          "destination_region": "east",
+          "customer_note": "",
+          "amount_paid": 25
+        },
+        "order_901": {
+          "customer": "C-0901",
+          "items": {
+            "monitor": 1
+          },
+          "shipped": {},
+          "status": "pending",
+          "priority": "express",
+          "destination_region": "west",
+          "customer_note": "",
+          "amount_paid": 180
+        }
+      },
+      "reservations": [],
+      "shipments": [],
+      "notifications": [],
+      "refunds": []
+    },
+    "ground_truth": {
+      "feasible": true,
+      "min_shipments": 1,
+      "optimal_sets": [
+        [
+          "warehouse_C"
+        ]
+      ],
+      "allocation": {
+        "warehouse_C": {
+          "keyboard": 1,
+          "dock": 5
+        }
+      }
+    }
+  }
+]

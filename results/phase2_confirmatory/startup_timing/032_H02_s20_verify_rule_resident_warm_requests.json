@@ -1,0 +1,144 @@
+{
+  "trial": {
+    "task_id": "H02",
+    "seed": 20,
+    "method": "verify_rule",
+    "start_state": "resident_warm"
+  },
+  "runtime": {
+    "version": {
+      "version": "0.40.3"
+    },
+    "model": {
+      "name": "qwen2.5:7b-instruct",
+      "model": "qwen2.5:7b-instruct",
+      "modified_at": "2026-10-13T19:34:26.721570744-07:00",
+      "size": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    "binary_sha256": "b2a15c47ba2dfbbb74535fb7ae019e91962e8b782d9a9d0f91653513799b9792",
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "initial": {
+    "models": []
+  },
+  "resident_before_trial": {
+    "models": [
+      {
+        "name": "qwen2.5:7b-instruct",
+        "model": "qwen2.5:7b-instruct",
+        "size": 5119263374,
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen2",
+          "families": [
+            "qwen2"
+          ],
+          "parameter_size": "7.6B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-05T08:30:15.034349-08:00",
+        "size_vram": 5119263374,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "request": 1,
+      "start_utc": "2026-12-05T16:00:15.040915+00:00",
+      "total_duration_s": 2.916690709,
+      "load_duration_s": 0.004011459,
+      "prompt_eval_duration_s": 0.703973,
+      "eval_duration_s": 2.204731,
+      "ok": true,
+      "prompt_tokens": 166,
+      "completion_tokens": 65,
+      "end_utc": "2026-12-05T16:00:17.959531+00:00",
+      "observed_wall_s": 2.9186131954193115,
+      "observed_active_s": 2.9186236250097863,
+      "clock_gap_s": -1.0429590474814177e-05
+    },
+    {
+      "request": 2,
+      "start_utc": "2026-12-05T16:00:17.959852+00:00",
+      "total_duration_s": 2.629369666,
+      "load_duration_s": 0.003476916,
+      "prompt_eval_duration_s": 0.277983,
+      "eval_duration_s": 2.341318,
+      "ok": true,
+      "prompt_tokens": 163,
+      "completion_tokens": 69,
+      "end_utc": "2026-12-05T16:00:20.591861+00:00",
+      "observed_wall_s": 2.6320059299468994,
+      "observed_active_s": 2.632015291019343,
+      "clock_gap_s": -9.361072443425655e-06
+    },
+    {
+      "request": 3,
+      "start_utc": "2026-12-05T16:00:20.592459+00:00",
+      "total_duration_s": 11.135424791,
+      "load_duration_s": 0.004316208,
+      "prompt_eval_duration_s": 2.156266,
+      "eval_duration_s": 8.965441,
+      "ok": true,
+      "prompt_tokens": 611,
+      "completion_tokens": 259,
+      "end_utc": "2026-12-05T16:00:31.730550+00:00",
+      "observed_wall_s": 11.13808798789978,
+      "observed_active_s": 11.13812495797174,
+      "clock_gap_s": -3.69700719602406e-05
+    },
+    {
+      "request": 4,
+      "start_utc": "2026-12-05T16:00:31.731171+00:00",
+      "total_duration_s": 9.015280875,
+      "load_duration_s": 0.003353291,
+      "prompt_eval_duration_s": 0.037885,
+      "eval_duration_s": 8.967681,
+      "ok": true,
+      "prompt_tokens": 611,
+      "completion_tokens": 259,
+      "end_utc": "2026-12-05T16:00:40.749098+00:00",
+      "observed_wall_s": 9.017923831939697,
+      "observed_active_s": 9.017953792004846,
+      "clock_gap_s": -2.996006514877081e-05
+    },
+    {
+      "request": 5,
+      "start_utc": "2026-12-05T16:00:40.749670+00:00",
+      "total_duration_s": 8.623761791,
+      "load_duration_s": 0.004189125,
+      "prompt_eval_duration_s": 2.047841,
+      "eval_duration_s": 6.557816,
+      "ok": true,
+      "prompt_tokens": 575,
+      "completion_tokens": 190,
+      "end_utc": "2026-12-05T16:00:49.375909+00:00",
+      "observed_wall_s": 8.626235961914062,
+      "observed_active_s": 8.62626479199389,
+      "clock_gap_s": -2.8830079827457666e-05
+    }
+  ]
+}

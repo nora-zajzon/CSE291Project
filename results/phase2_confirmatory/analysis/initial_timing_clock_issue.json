@@ -1,0 +1,8 @@
+{
+  "detected_utc": "2026-12-05T15:32:06.810822+00:00",
+  "trials": 36,
+  "attempts_with_clock_gap": 16,
+  "trials_with_internal_request_span_gap": 13,
+  "explanation": "macOS monotonic/performance time omitted long UTC pauses. Initial active-clock measurements are retained, but cannot establish clean wall latency. UTC attempt elapsed includes cleanup, and the request-span audit is a lower bound when a pause occurred in the final request.",
+  "correction": "Repeat identical 36-trial schedule with process-lifetime caffeinate on macOS, direct UTC elapsed time, both clocks recorded and gap flags. No change to recovery method, workload, seeds, fault schedule or budgets."
+}

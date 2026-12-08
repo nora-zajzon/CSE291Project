@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "trials": 36,
+  "paired_start_states_verified": true,
+  "zero_response_cache_hits": true,
+  "fresh_server_residency_verified": true,
+  "actual_request_accounting_verified": true,
+  "csv_trace_consistency": true,
+  "total_budgets_verified": true,
+  "archives": {
+    "traces.tar.gz": "fd451f06c15fc8bed2c6612d155f0fabbca2b89c893ff839ddcba6b7b1c32796",
+    "requests.tar.gz": "c98322d3b56009ba0883d808d71d23b079355a679688a115722079bd3933407b"
+  },
+  "measurement_scope": "corrective UTC wall-clock replication",
+  "wall_clock_verified": true
+}

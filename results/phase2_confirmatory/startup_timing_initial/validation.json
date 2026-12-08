@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "trials": 36,
+  "paired_start_states_verified": true,
+  "zero_response_cache_hits": true,
+  "fresh_server_residency_verified": true,
+  "actual_request_accounting_verified": true,
+  "csv_trace_consistency": true,
+  "total_budgets_verified": true,
+  "archives": {
+    "traces.tar.gz": "e11cd33f9eadd9a2c7b707156537666670c63843ca39d9245b456f5d56c12ed5",
+    "requests.tar.gz": "fb32795a0594c3da2bc6b5049e88adffe76632bc81d81e7203492e7f53013692"
+  },
+  "measurement_scope": "initial active-clock pilot",
+  "wall_clock_verified": false
+}

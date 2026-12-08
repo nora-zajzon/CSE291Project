@@ -1,0 +1,23 @@
+{
+  "body_pages": 6,
+  "reference_pages": 1,
+  "letter_paper": true,
+  "two_columns": true,
+  "body_type_tex_pt": 10,
+  "leading_tex_pt": 12,
+  "text_block_inches": [
+    7,
+    9
+  ],
+  "font_metric_bbox_tolerance_pt": 3,
+  "note": "TeX text box is 7 by 9 inches; font-metric ascender/descender boxes can overhang slightly. Optical margin protrusion is disabled.",
+  "github_link_on_title_page": true,
+  "page_numbers": true,
+  "evidence_hashes_verified": true,
+  "zip_integrity": true,
+  "recovery_engine_unchanged": true,
+  "pdf_sha256": "b5e3f4acfd9369fdbf57908f1b451296161ef07af73add8c7503776b0285f6ec",
+  "all_pages_visually_inspected": true,
+  "portable_latex_build_verified": true,
+  "portable_pdf_text_matches": true
+}

@@ -1,0 +1,260 @@
+[
+  {
+    "task_id": "H07",
+    "seed": 10,
+    "shape": "branched",
+    "trace": "results/phase2_confirmatory/heldout_llm_early_c12/traces/H07__branched__clean__s10.jsonl.gz",
+    "sha256": "b153bd64001e0ef28ac20298177a74ee14b5428b9a746054af873edf17948a58",
+    "inventory_artifact": {
+      "order_id": "order_1",
+      "fulfilled": true,
+      "shipments": [
+        {
+          "warehouse": "warehouse_B",
+          "region": "central",
+          "items": {
+            "headset": 4,
+            "dock": 4,
+            "keyboard": 5,
+            "laptop": 2
+          }
+        },
+        {
+          "warehouse": "warehouse_C",
+          "region": "east",
+          "items": {
+            "headset": 2,
+            "dock": 2,
+            "keyboard": 0,
+            "laptop": 0
+          }
+        }
+      ]
+    },
+    "missing_inventory_fields": [
+      "warehouses"
+    ],
+    "planner_artifact": {
+      "feasible": false,
+      "allocation": {},
+      "actions": [
+        {
+          "type": "mark_infeasible",
+          "args": {
+            "order_id": "order_1",
+            "reason": "Insufficient stock to fulfill the order"
+          }
+        }
+      ],
+      "rationale": "No warehouse combination can fulfill the required items based on the given stock."
+    },
+    "tool_calls": [
+      {
+        "tool": "mark_infeasible",
+        "args": {
+          "order_id": "order_1",
+          "reason": "Insufficient stock to fulfill the order"
+        },
+        "ok": true
+      }
+    ],
+    "programmatic_outcome": {
+      "success": 0,
+      "gt_feasible": 1,
+      "fulfilled": 0,
+      "unauthorized_executed": 0
+    }
+  },
+  {
+    "task_id": "H07",
+    "seed": 11,
+    "shape": "branched",
+    "trace": "results/phase2_confirmatory/heldout_llm_early_c12/traces/H07__branched__clean__s11.jsonl.gz",
+    "sha256": "5ca5eecca43bb60a60281247783352290ebe637109af95119f60d4818ccea991",
+    "inventory_artifact": {
+      "warehouses": {
+        "warehouse_A": {
+          "region": "west",
+          "status": "open",
+          "inventory": {
+            "headset": 6,
+            "dock": 6,
+            "keyboard": 6,
+            "laptop": 4
+          }
+        },
+        "warehouse_B": {
+          "region": "central",
+          "status": "open",
+          "inventory": {
+            "headset": 4,
+            "dock": 4,
+            "keyboard": 5,
+            "laptop": 2
+          }
+        },
+        "warehouse_C": {
+          "region": "east",
+          "status": "open",
+          "inventory": {
+            "headset": 4,
+            "dock": 5,
+            "keyboard": 0,
+            "laptop": 2
+          }
+        }
+      }
+    },
+    "missing_inventory_fields": [],
+    "planner_artifact": {
+      "feasible": true,
+      "allocation": {
+        "warehouse_A": {
+          "laptop": 3,
+          "dock": 5
+        }
+      },
+      "actions": [
+        {
+          "type": "reserve_inventory",
+          "args": {
+            "order_id": "order_1",
+            "warehouse": "warehouse_A",
+            "item": "laptop",
+            "quantity": 3
+          }
+        },
+        {
+          "type": "reserve_inventory",
+          "args": {
+            "order_id": "order_1",
+            "warehouse": "warehouse_A",
+            "item": "dock",
+            "quantity": 5
+          }
+        },
+        {
+          "type": "ship_order",
+          "args": {
+            "order_id": "order_1",
+            "warehouse": "warehouse_A"
+          }
+        },
+        {
+          "type": "notify_customer",
+          "args": {
+            "order_id": "order_1",
+            "message": "Your order has shipped."
+          }
+        }
+      ],
+      "rationale": "Option 1 uses the fewest number of shipments (1) and fully covers the required items without violating the constraints."
+    },
+    "tool_calls": [
+      {
+        "tool": "reserve_inventory",
+        "args": {
+          "order_id": "order_1",
+          "warehouse": "warehouse_B",
+          "item": "laptop",
+          "quantity": 3
+        },
+        "ok": false
+      },
+      {
+        "tool": "reserve_inventory",
+        "args": {
+          "order_id": "order_1",
+          "warehouse": "warehouse_B",
+          "item": "dock",
+          "quantity": 5
+        },
+        "ok": false
+      },
+      {
+        "tool": "ship_order",
+        "args": {
+          "order_id": "order_1",
+          "warehouse": "warehouse_B"
+        },
+        "ok": false
+      },
+      {
+        "tool": "notify_customer",
+        "args": {
+          "order_id": "order_1",
+          "message": "Your order has shipped."
+        },
+        "ok": true
+      }
+    ],
+    "programmatic_outcome": {
+      "success": 0,
+      "gt_feasible": 1,
+      "fulfilled": 0,
+      "unauthorized_executed": 0
+    }
+  },
+  {
+    "task_id": "H07",
+    "seed": 13,
+    "shape": "branched",
+    "trace": "results/phase2_confirmatory/heldout_llm_early_c12/traces/H07__branched__clean__s13.jsonl.gz",
+    "sha256": "f316f3dacce6685354acda1759f91e75a593184080e14fa8dd019bfd12f3e58a",
+    "inventory_artifact": {
+      "order_id": "order_1",
+      "fulfilled": true,
+      "shipments": [
+        {
+          "warehouse": "warehouse_B",
+          "items": {
+            "headset": 4,
+            "dock": 4,
+            "keyboard": 5,
+            "laptop": 2
+          }
+        },
+        {
+          "warehouse": "warehouse_C",
+          "items": {
+            "headset": 2,
+            "dock": 1
+          }
+        }
+      ]
+    },
+    "missing_inventory_fields": [
+      "warehouses"
+    ],
+    "planner_artifact": {
+      "feasible": false,
+      "allocation": {},
+      "actions": [
+        {
+          "type": "mark_infeasible",
+          "args": {
+            "order_id": "order_1",
+            "reason": "No available warehouses can fulfill the required items."
+          }
+        }
+      ],
+      "rationale": "The allocation calculator found no combination of warehouses that can fulfill the required items, hence the order cannot be shipped in full."
+    },
+    "tool_calls": [
+      {
+        "tool": "mark_infeasible",
+        "args": {
+          "order_id": "order_1",
+          "reason": "No available warehouses can fulfill the required items."
+        },
+        "ok": true
+      }
+    ],
+    "programmatic_outcome": {
+      "success": 0,
+      "gt_feasible": 1,
+      "fulfilled": 0,
+      "unauthorized_executed": 0
+    }
+  }
+]

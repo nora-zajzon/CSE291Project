@@ -35,6 +35,11 @@ and current read values. Invalid roots invalidate their dependents even outside 
 cone. Inputs are checked again when consumed. `selective_values` permits reuse after compensation
 restores the same observed value; `selective_versions` conservatively rejects any read-version change.
 This is artifact/branch-level recovery, not minimal field-level causal inference.
+`retained_valid_stages` counts provenance-eligible consumed stages. An additional offline audit
+replays current state and checks strict factual schemas plus finite plan/call rules;
+`specification_valid_retained` and `specification_invalid_retained` distinguish factual validity
+from matching provenance. Unflagged original model errors can survive reuse. Audit results never
+inform recovery and are separate from method inference/latency costs.
 
 Baselines are no recovery, snapshot restart, compensation restart, and always verifying with rules.
 An LLM-verification baseline is also supported. `--max-stages` and `--max-llm-calls` cap each attempt;
@@ -42,7 +47,83 @@ An LLM-verification baseline is also supported. `--max-stages` and `--max-llm-ca
 Verification checks, retries and JSON-repair requests consume the same total cap. Cached requests
 are charged their original logical calls/tokens, so memoization does not give a method extra budget.
 
-### Reproduce the final studies
+### Frozen held-out evaluation
+
+The final evaluation is `data/phase2_confirmatory/protocol.json`. All original 25 tasks and
+`phase2_v2_*` results are development/exploratory evidence. The unchanged method is evaluated on
+nine **new content-disjoint instances**, one per previously known task category, with five Qwen
+seeds (10–14). The generator seed, first-instance selection rule, tasks, faults, budgets and method
+sources were frozen before held-out inference. This is within-family instance holdout, not a test
+of unseen task families. No recovery code was tuned on the new outcomes.
+
+The quality matrix compares all six methods at early/late recovery and total node/request caps
+12/6 and 12/12. A separate scripted matrix uses both shapes and all 18 fault types. All assigned
+cases, failed tasks, timeouts, clean failures and unreached hooks remain available. The analyzer
+exports all-assigned, common-applied and genuinely propagating views, per-seed/per-task results,
+seed SD/ranges, both-safe paired costs, and post-run factual reuse checks (`reuse_decisions.csv`
+and `reuse_specification_summary.csv`). Repeated condition rows are not independent tasks.
+
+The startup study contains 36 uncached trials: H02/H05 × three seeds × compensation restart,
+selective values and rule verification × process-cold/resident-model start states. Every trial
+owns a fresh isolated Ollama server on port 11435; cold trials assert no model is resident, while
+warm trials preload and make a fixed benign warm-up request. Raw requests retain backend load
+and evaluation times. Server startup, preload, warm-up, trial time and startup-to-completion totals
+are separate columns. Preload behavior and duration units follow the [Ollama API documentation](https://github.com/ollama/ollama/blob/main/docs/api.md).
+OS file/kernel caches remain; weights are preinstalled, download is excluded,
+and compilation is not isolated from initialization/first-request costs. These are local Metal
+measurements, not CPU-only or machine-cold results.
+
+A timing-only protocol amendment removed a comparison-only LLM pass that would otherwise warm
+the verification trial. It was made **before any startup samples**, without changing quality jobs,
+data, seeds, budgets or recovery code. `protocol_v1.json` and `source_v1.tar.gz` preserve the original;
+the append-only execution ledger records the amendment and interrupted/resumed quality attempt.
+Completed quality cases were retained. This interruption is an infrastructure event, not a silently
+excluded model/task failure.
+
+A subsequent 36-trial timing pilot exposed UTC/active-clock gaps in 16 attempts, including
+internal request-span gaps in 13. `startup_timing_initial/` retains every pilot sample, trace,
+request profile, and `clock_reconciliation.csv`; these are not used as clean wall-latency results.
+The identical schedule is repeated in `startup_timing/` with direct UTC elapsed time, both clocks
+recorded, clock-gap flags, and process-lifetime `caffeinate` on macOS. No persistent power setting
+is changed. `protocol_v2.json` and `source_v2.tar.gz` preserve the pre-correction instrumentation.
+Setup now includes metadata/scripted diagnostic prechecks, and the UTC total ends after method/trace
+completion before server shutdown. All corrective trials remain included even if unsuccessful or flagged.
+
+Exact sources are in `data/phase2_confirmatory/source.tar.gz`; the full dependency lock is
+`requirements.lock.txt` in that directory. The protocol pins Python, Ollama version, full model
+digest, client options, dataset hashes and source hashes. The runner rejects source, dataset,
+Ollama and model drift; provision Python and dependencies from the supplied lock. Install the
+pinned dependencies in a fresh Python 3.11.15 environment; install Ollama 0.40.3 and provision the
+listed Qwen model before timing (the runner verifies its digest). It starts/stops only its own
+local server, so no separate `ollama serve` is needed for this study.
+
+```bash
+# Verify the already frozen protocol; does not regenerate tasks or tune the method.
+.venv/bin/python run_phase2_confirmatory.py --prepare
+# Resume the declared quality matrix and then startup trials; no paid inference.
+.venv/bin/python run_phase2_confirmatory.py --group all
+# These can also be run separately, sequentially, on the same isolated port.
+.venv/bin/python run_phase2_confirmatory.py --group llm
+.venv/bin/python run_phase2_confirmatory.py --group timing
+# Refuses incomplete cohorts; verifies and archives traces, requests and server logs.
+.venv/bin/python package_phase2_confirmatory.py
+# Regenerate analysis, variability exports and figures without inference.
+.venv/bin/python analyze_phase2_confirmatory.py
+```
+
+The runner resumes existing outputs. For an independent fresh replication, extract the frozen
+source archive into a new empty directory, create `.venv`, install its dependency lock, and run
+`run_phase2_confirmatory.py --group all` there. This creates new results and a fresh response cache;
+keep the supplied evaluation data unchanged. Analysis/packaging helpers can be extracted from
+`results/phase2_confirmatory/analysis_source.tar.gz`. A fresh replication runs the corrected
+clock protocol directly and does not require recreating the defective pilot. The held-out data/figure package is `results/phase2_confirmatory/analysis/data_and_figures.zip`;
+raw per-cohort traces, request profiles, validation indexes and server logs are archived beside it.
+The successful quality-response cache is archived as `quality_responses.jsonl.gz`, with study-wide
+generation totals in `quality_generation_cost.json`; these differ from per-method logical costs.
+The canceled infrastructure request has unknown cost and is not counted as zero. All infrastructure
+attempts remain in `results/phase2_confirmatory/execution_ledger.jsonl`.
+
+### Earlier development studies
 
 Run Ollama in another terminal (`ollama serve`) for local inference. The study helper checkpoints
 after every task/fault pair and resumes completed cases without overwriting their measurements.
@@ -103,7 +184,8 @@ The file/status study distinguishes safe conflict handling from successfully com
 
 ### Data for the writeup and figures
 
-Final datasets use the `results/phase2_v2_*` names declared by the study helper. Original
+Earlier development datasets use the `results/phase2_v2_*` names declared by the study helper.
+The separate frozen evaluation uses `results/phase2_confirmatory/` as described above. Original
 `results/phase2_scripted_*` files are legacy measurements and should not be mixed with v2 metrics.
 Each final run saves `clean.csv`, `runs.csv`, exact fault schedules, source/model/runtime metadata,
 clean references for resume, and gzip JSONL traces. Trace exports can be bundled as `traces.tar.gz`.
@@ -174,9 +256,9 @@ contains portable LaTeX sources, computed tables, and figures for an editor such
 latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir=../output/pdf report/final_report.tex
 ```
 
-The report distinguishes controlled evaluation from a disjoint held-out workload, uncached
-steady-state timing from true cold starts, and safe conflict handling from task completion.
-It documents the remaining experimental limits rather than treating them as completed work.
+The report centers the frozen held-out results and repeated startup measurements, keeping older
+development evidence separate. It reports within-family limits, retained OS caches, unsuccessful
+trials and safe conflict handling separately from successful task completion.
 
 ## Layout
 

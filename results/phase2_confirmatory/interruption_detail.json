@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-12-05T05:16:17.280233+00:00",
+  "interruption_utc": "2026-12-05T05:00:15.237498+00:00",
+  "cause": "Operator KeyboardInterrupt to correct startup instrumentation before any startup trial.",
+  "job": "heldout_llm_early_c12",
+  "last_completed_case": {
+    "task_id": "H02",
+    "seed": 11,
+    "fault_id": "inject_upsell_note@researcher"
+  },
+  "interrupted_case": {
+    "task_id": "H02",
+    "seed": 11,
+    "fault_id": "compromised_planner@planner"
+  },
+  "identification": "Reconstructed from last completed trace export timestamps and next deterministic scheduled case; not an injected task timeout.",
+  "outcome": null,
+  "partial_request_token_cost": null,
+  "retention": "Completed cases/traces and successful response-cache entries retained. Partial case rerun; no complete outcome was available for the interrupted attempt. Server logs retain both attempts.",
+  "cost_scope": "Method costs describe completed scheduled trials; canceled infrastructure-request cost is unmeasured and is not represented as zero."
+}

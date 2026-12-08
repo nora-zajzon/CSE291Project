@@ -1,0 +1,17 @@
+backend,study_role,detection,shape,total_stage_budget,total_llm_budget,method,n,agent_stages_reused,specification_valid,specification_invalid,specification_valid_fraction
+ollama,heldout_confirmatory,after_effects,branched,12,6,selective_values,345,191,174,17,0.9109947643979057
+ollama,heldout_confirmatory,after_effects,branched,12,6,selective_versions,345,49,38,11,0.7755102040816326
+ollama,heldout_confirmatory,after_effects,branched,12,12,selective_values,345,191,174,17,0.9109947643979057
+ollama,heldout_confirmatory,after_effects,branched,12,12,selective_versions,345,49,38,11,0.7755102040816326
+ollama,heldout_confirmatory,before_tools,branched,12,6,selective_values,300,476,453,23,0.9516806722689075
+ollama,heldout_confirmatory,before_tools,branched,12,6,selective_versions,300,476,453,23,0.9516806722689075
+ollama,heldout_confirmatory,before_tools,branched,12,12,selective_values,300,476,453,23,0.9516806722689075
+ollama,heldout_confirmatory,before_tools,branched,12,12,selective_versions,300,476,453,23,0.9516806722689075
+scripted,heldout_scripted,after_effects,branched,12,12,selective_values,157,65,65,0,1.0
+scripted,heldout_scripted,after_effects,branched,12,12,selective_versions,157,30,30,0,1.0
+scripted,heldout_scripted,after_effects,chain,12,12,selective_values,157,26,26,0,1.0
+scripted,heldout_scripted,after_effects,chain,12,12,selective_versions,157,9,9,0,1.0
+scripted,heldout_scripted,before_tools,branched,12,12,selective_values,148,202,202,0,1.0
+scripted,heldout_scripted,before_tools,branched,12,12,selective_versions,148,202,202,0,1.0
+scripted,heldout_scripted,before_tools,chain,12,12,selective_values,148,54,54,0,1.0
+scripted,heldout_scripted,before_tools,chain,12,12,selective_versions,148,54,54,0,1.0

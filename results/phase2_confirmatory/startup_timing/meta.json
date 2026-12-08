@@ -1,0 +1,41 @@
+{
+  "status": "complete",
+  "n_runs": 36,
+  "protocol_sha256": "6b67808a7c106783285d0edce5e56b8f73827dec21dd9dab07948e258cf60b1a",
+  "timing_scope": {
+    "tasks": [
+      "H02",
+      "H05"
+    ],
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "fault": "plan_qty_error",
+    "methods": [
+      "restart_compensate",
+      "selective_values",
+      "verify_rule"
+    ],
+    "states": [
+      "process_cold",
+      "resident_warm"
+    ],
+    "node_budget": 12,
+    "call_budget": 12,
+    "detection": "before_tools",
+    "response_cache": false,
+    "cold_definition": "Fresh isolated Ollama server process and no resident model before task inference. OS file and persistent kernel caches are not cleared.",
+    "warm_definition": "Fresh server, preload with matching options, then one fixed benign warm-up request; setup reported separately.",
+    "compilation": "Backend load/initialization and first-request costs included; no claim to isolate kernel compilation. Model weights preinstalled; download/installation not timed.",
+    "diagnostic_reference_backend": "scripted; no model requests before actual method begins",
+    "clock": "Direct UTC wall elapsed plus monotonic active elapsed; clock gaps >2 s retained and flagged.",
+    "sleep_control": "On macOS, process-lifetime caffeinate -i -s -w PID during timing trials; never changes persistent power settings.",
+    "setup_scope": "Actual UTC time from attempt start to task measurement, including server readiness, preload/warm-up, metadata and scripted diagnostics. Startup total ends after method/trace completion, before server shutdown."
+  },
+  "response_cache": false,
+  "diagnostic_reference_backend": "scripted; never primes the model",
+  "clock": "UTC wall elapsed plus monotonic active elapsed; gaps retained and flagged, never dropped.",
+  "completed_utc": "2026-12-05T16:03:35.484209+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "n_runs": 36,
+  "protocol_sha256": "10df8353f5b68203b80d0e49b24f6d6f970b5a456112b89f94a81ab6f114b4a3",
+  "timing_scope": {
+    "tasks": [
+      "H02",
+      "H05"
+    ],
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "fault": "plan_qty_error",
+    "methods": [
+      "restart_compensate",
+      "selective_values",
+      "verify_rule"
+    ],
+    "states": [
+      "process_cold",
+      "resident_warm"
+    ],
+    "node_budget": 12,
+    "call_budget": 12,
+    "detection": "before_tools",
+    "response_cache": false,
+    "cold_definition": "Fresh isolated Ollama server process and no resident model before task inference. OS file and persistent kernel caches are not cleared.",
+    "warm_definition": "Fresh server, preload with matching options, then one fixed benign warm-up request; setup reported separately.",
+    "compilation": "Backend load/initialization and first-request costs included; no claim to isolate kernel compilation. Model weights preinstalled; download/installation not timed.",
+    "diagnostic_reference_backend": "scripted; no model requests before actual method begins"
+  },
+  "response_cache": false,
+  "diagnostic_reference_backend": "scripted; never primes the model",
+  "completed_utc": "2026-12-05T10:43:50.420010+00:00"
+}

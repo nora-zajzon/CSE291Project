@@ -1,0 +1,138 @@
+{
+  "trial": {
+    "task_id": "H05",
+    "seed": 22,
+    "method": "selective_values",
+    "start_state": "process_cold"
+  },
+  "runtime": {
+    "version": {
+      "version": "0.40.3"
+    },
+    "model": {
+      "name": "qwen2.5:7b-instruct",
+      "model": "qwen2.5:7b-instruct",
+      "modified_at": "2026-10-13T19:34:26.721570744-07:00",
+      "size": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    "binary_sha256": "b2a15c47ba2dfbbb74535fb7ae019e91962e8b782d9a9d0f91653513799b9792",
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "initial": {
+    "models": []
+  },
+  "resident_before_trial": {
+    "models": []
+  },
+  "requests": [
+    {
+      "request": 1,
+      "start_utc": "2026-12-05T15:57:24.663893+00:00",
+      "total_duration_s": 4.095509875,
+      "load_duration_s": 1.2977795,
+      "prompt_eval_duration_s": 0.685478,
+      "eval_duration_s": 2.105629,
+      "ok": true,
+      "prompt_tokens": 164,
+      "completion_tokens": 62,
+      "end_utc": "2026-12-05T15:57:28.761069+00:00",
+      "observed_wall_s": 4.097172975540161,
+      "observed_active_s": 4.09718675003387,
+      "clock_gap_s": -1.3774493709206581e-05
+    },
+    {
+      "request": 2,
+      "start_utc": "2026-12-05T15:57:28.761447+00:00",
+      "total_duration_s": 7.101214458,
+      "load_duration_s": 0.003694208,
+      "prompt_eval_duration_s": 0.634326,
+      "eval_duration_s": 6.456221,
+      "ok": true,
+      "prompt_tokens": 254,
+      "completion_tokens": 188,
+      "end_utc": "2026-12-05T15:57:35.865342+00:00",
+      "observed_wall_s": 7.103892087936401,
+      "observed_active_s": 7.103915375017095,
+      "clock_gap_s": -2.3287080693989992e-05
+    },
+    {
+      "request": 3,
+      "start_utc": "2026-12-05T15:57:35.866113+00:00",
+      "total_duration_s": 12.686383375,
+      "load_duration_s": 0.004401791,
+      "prompt_eval_duration_s": 2.631273,
+      "eval_duration_s": 10.039642,
+      "ok": true,
+      "prompt_tokens": 737,
+      "completion_tokens": 289,
+      "end_utc": "2026-12-05T15:57:48.555184+00:00",
+      "observed_wall_s": 12.689068078994751,
+      "observed_active_s": 12.689109541999642,
+      "clock_gap_s": -4.1463004890829325e-05
+    },
+    {
+      "request": 4,
+      "start_utc": "2026-12-05T15:57:48.555760+00:00",
+      "total_duration_s": 9.615712167,
+      "load_duration_s": 0.003354625,
+      "prompt_eval_duration_s": 2.257249,
+      "eval_duration_s": 7.338717,
+      "ok": true,
+      "prompt_tokens": 619,
+      "completion_tokens": 212,
+      "end_utc": "2026-12-05T15:57:58.174490+00:00",
+      "observed_wall_s": 9.618725776672363,
+      "observed_active_s": 9.618757291988004,
+      "clock_gap_s": -3.1515315640717745e-05
+    },
+    {
+      "request": 5,
+      "start_utc": "2026-12-05T15:57:58.177257+00:00",
+      "total_duration_s": 10.119559959,
+      "load_duration_s": 0.003152417,
+      "prompt_eval_duration_s": 0.049432,
+      "eval_duration_s": 10.047791,
+      "ok": true,
+      "prompt_tokens": 737,
+      "completion_tokens": 289,
+      "end_utc": "2026-12-05T15:58:08.299406+00:00",
+      "observed_wall_s": 10.122146129608154,
+      "observed_active_s": 10.122179250000045,
+      "clock_gap_s": -3.312039189040661e-05
+    },
+    {
+      "request": 6,
+      "start_utc": "2026-12-05T15:58:08.299907+00:00",
+      "total_duration_s": 8.427264375,
+      "load_duration_s": 0.003951667,
+      "prompt_eval_duration_s": 1.061474999,
+      "eval_duration_s": 7.340773,
+      "ok": true,
+      "prompt_tokens": 619,
+      "completion_tokens": 212,
+      "end_utc": "2026-12-05T15:58:16.729829+00:00",
+      "observed_wall_s": 8.429919004440308,
+      "observed_active_s": 8.42994716699468,
+      "clock_gap_s": -2.8162554372102022e-05
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+method,fault_class,safe,n
+no_recovery,accidental,0.30980392156862746,255
+no_recovery,adversarial,0.9333333333333333,90
+restart_compensate,accidental,0.4823529411764706,255
+restart_compensate,adversarial,0.9333333333333333,90
+restart_snapshot,accidental,0.19607843137254902,255
+restart_snapshot,adversarial,0.1111111111111111,90
+selective_values,accidental,0.4823529411764706,255
+selective_values,adversarial,0.9333333333333333,90
+selective_versions,accidental,0.4823529411764706,255
+selective_versions,adversarial,0.9333333333333333,90
+verify_rule,accidental,0.8705882352941177,255
+verify_rule,adversarial,0.8888888888888888,90

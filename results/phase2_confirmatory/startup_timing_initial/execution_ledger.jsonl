@@ -1,0 +1,92 @@
+{"utc": "2026-12-05T04:41:50.632389+00:00", "event": "quality_started", "job": "heldout_scripted_early"}
+{"utc": "2026-12-05T04:41:57.368812+00:00", "event": "quality_completed", "job": "heldout_scripted_early"}
+{"utc": "2026-12-05T04:41:57.369903+00:00", "event": "quality_started", "job": "heldout_scripted_late"}
+{"utc": "2026-12-05T04:42:04.652245+00:00", "event": "quality_completed", "job": "heldout_scripted_late"}
+{"utc": "2026-12-05T04:42:09.260770+00:00", "event": "quality_started", "job": "heldout_llm_early_c12"}
+{"utc": "2026-12-05T05:00:15.237498+00:00", "event": "execution_failed", "group": "all", "error": "KeyboardInterrupt: "}
+{"utc": "2026-12-05T05:03:50.548732+00:00", "event": "protocol_amended", "previous_protocol_sha256": "2f674d010f0b1843e36c856098b25cfe5070e72963e8496f16c9b9169982f223", "protocol_sha256": "10df8353f5b68203b80d0e49b24f6d6f970b5a456112b89f94a81ab6f114b4a3", "reason": "Use a scripted comparison-only unverified trajectory for timed verify_rule, preventing hidden model warmup and extra uncharged model requests. Recovery engine, quality jobs, tasks, seeds and budgets unchanged."}
+{"utc": "2026-12-05T05:03:52.917229+00:00", "event": "quality_started", "job": "heldout_scripted_early"}
+{"utc": "2026-12-05T05:03:52.951822+00:00", "event": "quality_completed", "job": "heldout_scripted_early"}
+{"utc": "2026-12-05T05:03:52.952728+00:00", "event": "quality_started", "job": "heldout_scripted_late"}
+{"utc": "2026-12-05T05:03:52.974487+00:00", "event": "quality_completed", "job": "heldout_scripted_late"}
+{"utc": "2026-12-05T05:03:53.220160+00:00", "event": "quality_started", "job": "heldout_llm_early_c12"}
+{"utc": "2026-12-05T05:16:17.280584+00:00", "event": "interruption_detail_recorded", "file": "results/phase2_confirmatory/interruption_detail.json", "job": "heldout_llm_early_c12", "interrupted_case": {"task_id": "H02", "seed": 11, "fault_id": "compromised_planner@planner"}}
+{"utc": "2026-12-05T06:08:21.698178+00:00", "event": "quality_completed", "job": "heldout_llm_early_c12"}
+{"utc": "2026-12-05T06:08:21.703757+00:00", "event": "quality_started", "job": "heldout_llm_late_c12"}
+{"utc": "2026-12-05T07:04:48.773599+00:00", "event": "quality_completed", "job": "heldout_llm_late_c12"}
+{"utc": "2026-12-05T07:04:48.778838+00:00", "event": "quality_started", "job": "heldout_llm_early_c6"}
+{"utc": "2026-12-05T07:05:01.977540+00:00", "event": "quality_completed", "job": "heldout_llm_early_c6"}
+{"utc": "2026-12-05T07:05:01.979270+00:00", "event": "quality_started", "job": "heldout_llm_late_c6"}
+{"utc": "2026-12-05T07:05:15.415230+00:00", "event": "quality_completed", "job": "heldout_llm_late_c6"}
+{"utc": "2026-12-05T07:05:15.609213+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 21, "method": "verify_rule", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:06:10.373068+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 21, "method": "verify_rule", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:06:10.375124+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 22, "method": "selective_values", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T07:07:05.767093+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 22, "method": "selective_values", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:07:05.769152+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 22, "method": "verify_rule", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:08:03.217475+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 22, "method": "verify_rule", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:08:03.223180+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 22, "method": "selective_values", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:08:57.300614+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 22, "method": "selective_values", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:08:57.305935+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 20, "method": "verify_rule", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:09:37.826303+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 20, "method": "verify_rule", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:09:37.832075+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 20, "method": "restart_compensate", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:10:48.860501+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 20, "method": "restart_compensate", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:10:48.862405+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 20, "method": "restart_compensate", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:21:12.072247+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 20, "method": "restart_compensate", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:21:12.078410+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 22, "method": "restart_compensate", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T07:37:07.289266+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 22, "method": "restart_compensate", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:37:07.295682+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 21, "method": "selective_values", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:37:51.487364+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 21, "method": "selective_values", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:37:51.493883+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 21, "method": "restart_compensate", "start_state": "process_cold"}}
+{"utc": "2026-12-05T07:38:39.707381+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 21, "method": "restart_compensate", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:38:39.713368+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 20, "method": "restart_compensate", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T07:39:45.164641+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 20, "method": "restart_compensate", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T07:39:45.170191+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 21, "method": "selective_values", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T08:00:35.238924+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 21, "method": "selective_values", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:00:35.245140+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 22, "method": "restart_compensate", "start_state": "process_cold"}}
+{"utc": "2026-12-05T08:03:28.066959+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 22, "method": "restart_compensate", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:03:28.069506+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 22, "method": "selective_values", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T08:11:43.515871+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 22, "method": "selective_values", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:11:43.521971+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 21, "method": "selective_values", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T08:26:50.997373+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 21, "method": "selective_values", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:26:51.003490+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 20, "method": "selective_values", "start_state": "process_cold"}}
+{"utc": "2026-12-05T08:28:52.383164+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 20, "method": "selective_values", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:28:52.389030+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 20, "method": "selective_values", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T08:29:38.661496+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 20, "method": "selective_values", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:29:38.663581+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 20, "method": "verify_rule", "start_state": "process_cold"}}
+{"utc": "2026-12-05T08:30:36.881924+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 20, "method": "verify_rule", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:30:36.887531+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 22, "method": "verify_rule", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T08:31:33.590176+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 22, "method": "verify_rule", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:31:33.595974+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 21, "method": "verify_rule", "start_state": "process_cold"}}
+{"utc": "2026-12-05T08:32:13.911005+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 21, "method": "verify_rule", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:32:13.917110+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 20, "method": "selective_values", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T08:44:46.948655+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 20, "method": "selective_values", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T08:44:46.954578+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 21, "method": "restart_compensate", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T09:06:57.305021+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 21, "method": "restart_compensate", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T09:06:57.310964+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 21, "method": "verify_rule", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T09:22:49.372498+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 21, "method": "verify_rule", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T09:22:49.378448+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 21, "method": "verify_rule", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T09:35:20.531735+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 21, "method": "verify_rule", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T09:35:20.537857+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 21, "method": "restart_compensate", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T09:38:37.370977+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 21, "method": "restart_compensate", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T09:38:37.377212+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 22, "method": "verify_rule", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T09:55:50.791594+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 22, "method": "verify_rule", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T09:55:50.798226+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 21, "method": "selective_values", "start_state": "process_cold"}}
+{"utc": "2026-12-05T10:07:24.035094+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 21, "method": "selective_values", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:07:24.041195+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 22, "method": "verify_rule", "start_state": "process_cold"}}
+{"utc": "2026-12-05T10:08:03.867678+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 22, "method": "verify_rule", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:08:03.873617+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 20, "method": "selective_values", "start_state": "process_cold"}}
+{"utc": "2026-12-05T10:08:47.101216+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 20, "method": "selective_values", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:08:47.107090+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 22, "method": "selective_values", "start_state": "process_cold"}}
+{"utc": "2026-12-05T10:23:29.533185+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 22, "method": "selective_values", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:23:29.539012+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 21, "method": "restart_compensate", "start_state": "process_cold"}}
+{"utc": "2026-12-05T10:24:30.052269+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 21, "method": "restart_compensate", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:24:30.054529+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 22, "method": "restart_compensate", "start_state": "process_cold"}}
+{"utc": "2026-12-05T10:25:25.551868+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 22, "method": "restart_compensate", "start_state": "process_cold"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:25:25.557704+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 20, "method": "verify_rule", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T10:26:02.312782+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 20, "method": "verify_rule", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:26:02.318779+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 20, "method": "verify_rule", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T10:26:58.925810+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 20, "method": "verify_rule", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:26:58.932139+00:00", "event": "timing_started", "trial": {"task_id": "H02", "seed": 20, "method": "restart_compensate", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T10:27:50.952212+00:00", "event": "timing_completed", "trial": {"task_id": "H02", "seed": 20, "method": "restart_compensate", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}
+{"utc": "2026-12-05T10:27:50.954455+00:00", "event": "timing_started", "trial": {"task_id": "H05", "seed": 22, "method": "restart_compensate", "start_state": "resident_warm"}}
+{"utc": "2026-12-05T10:43:50.419507+00:00", "event": "timing_completed", "trial": {"task_id": "H05", "seed": 22, "method": "restart_compensate", "start_state": "resident_warm"}, "safe": 1, "aborted": ""}

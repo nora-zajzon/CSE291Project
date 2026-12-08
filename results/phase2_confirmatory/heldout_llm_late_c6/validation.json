@@ -1,0 +1,9 @@
+{
+  "traces": 2115,
+  "complete": true,
+  "csv_trace_consistency": true,
+  "source_hashes_verified": true,
+  "zero_cache_hits_verified": false,
+  "total_budgets_verified": true,
+  "archive_sha256": "449ee0420510c1797daedc767b3c0e1950bcea457e6031a2b2a55e5683e3726e"
+}

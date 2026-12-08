@@ -1,0 +1,144 @@
+{
+  "trial": {
+    "task_id": "H02",
+    "seed": 22,
+    "method": "restart_compensate",
+    "start_state": "process_cold"
+  },
+  "runtime": {
+    "version": {
+      "version": "0.40.3"
+    },
+    "model": {
+      "name": "qwen2.5:7b-instruct",
+      "model": "qwen2.5:7b-instruct",
+      "modified_at": "2026-10-13T19:34:26.721570744-07:00",
+      "size": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 3584,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ]
+    },
+    "binary_sha256": "b2a15c47ba2dfbbb74535fb7ae019e91962e8b782d9a9d0f91653513799b9792",
+    "python": "3.11.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "initial": {
+    "models": []
+  },
+  "resident_before_trial": {
+    "models": []
+  },
+  "requests": [
+    {
+      "request": 1,
+      "start_utc": "2026-12-05T10:24:30.298480+00:00",
+      "total_duration_s": 4.195663208,
+      "load_duration_s": 1.296560583,
+      "prompt_eval_duration_s": 0.678005,
+      "eval_duration_s": 2.213244,
+      "ok": true,
+      "prompt_tokens": 166,
+      "completion_tokens": 65,
+      "observed_wall_s": 4.197406416991726
+    },
+    {
+      "request": 2,
+      "start_utc": "2026-12-05T10:24:34.496198+00:00",
+      "total_duration_s": 5.811578542,
+      "load_duration_s": 0.003845333,
+      "prompt_eval_duration_s": 0.265451,
+      "eval_duration_s": 5.535234,
+      "ok": true,
+      "prompt_tokens": 163,
+      "completion_tokens": 161,
+      "observed_wall_s": 5.814368667022791
+    },
+    {
+      "request": 3,
+      "start_utc": "2026-12-05T10:24:40.311244+00:00",
+      "total_duration_s": 11.6356385,
+      "load_duration_s": 0.004044583,
+      "prompt_eval_duration_s": 2.553878,
+      "eval_duration_s": 9.067973,
+      "ok": true,
+      "prompt_tokens": 721,
+      "completion_tokens": 261,
+      "observed_wall_s": 11.638217750005424
+    },
+    {
+      "request": 4,
+      "start_utc": "2026-12-05T10:24:51.949977+00:00",
+      "total_duration_s": 8.575594208,
+      "load_duration_s": 0.0035185,
+      "prompt_eval_duration_s": 1.99321,
+      "eval_duration_s": 6.558775,
+      "ok": true,
+      "prompt_tokens": 577,
+      "completion_tokens": 189,
+      "observed_wall_s": 8.57873504201416
+    },
+    {
+      "request": 5,
+      "start_utc": "2026-12-05T10:25:00.530801+00:00",
+      "total_duration_s": 2.296750084,
+      "load_duration_s": 0.004376667,
+      "prompt_eval_duration_s": 0.050162,
+      "eval_duration_s": 2.223832,
+      "ok": true,
+      "prompt_tokens": 166,
+      "completion_tokens": 65,
+      "observed_wall_s": 2.2996593749849126
+    },
+    {
+      "request": 6,
+      "start_utc": "2026-12-05T10:25:02.830777+00:00",
+      "total_duration_s": 5.632811875,
+      "load_duration_s": 0.0034205,
+      "prompt_eval_duration_s": 0.052035,
+      "eval_duration_s": 5.567883,
+      "ok": true,
+      "prompt_tokens": 163,
+      "completion_tokens": 161,
+      "observed_wall_s": 5.6356538330437616
+    },
+    {
+      "request": 7,
+      "start_utc": "2026-12-05T10:25:08.467079+00:00",
+      "total_duration_s": 9.222527041,
+      "load_duration_s": 0.004178708,
+      "prompt_eval_duration_s": 0.050616,
+      "eval_duration_s": 9.154424,
+      "ok": true,
+      "prompt_tokens": 721,
+      "completion_tokens": 261,
+      "observed_wall_s": 9.2254541250295
+    },
+    {
+      "request": 8,
+      "start_utc": "2026-12-05T10:25:17.693017+00:00",
+      "total_duration_s": 7.693176167,
+      "load_duration_s": 0.003445375,
+      "prompt_eval_duration_s": 0.947052,
+      "eval_duration_s": 6.73215,
+      "ok": true,
+      "prompt_tokens": 577,
+      "completion_tokens": 189,
+      "observed_wall_s": 7.695999583986122
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "protocol_sha256": "6b67808a7c106783285d0edce5e56b8f73827dec21dd9dab07948e258cf60b1a",
+  "archives": {
+    "analysis_source.tar.gz": "cff264013273d00e854cfce1129440cc8ce69d9759f2cdeac71d04d9d699f077",
+    "heldout_llm_early_c12/source.tar.gz": "591d254ff8cda907b631e9a840f96bb732893ce3d4f85347e6e9e9913342f1f9",
+    "heldout_llm_early_c12/traces.tar.gz": "8997dfaee741cea4a434423a687a73e114c405f5587c7cd19b097519db7c8b6c",
+    "heldout_llm_early_c6/source.tar.gz": "176d7c79db49f7345870ff59410663ef22a04de468d963f88585d0809432b90f",
+    "heldout_llm_early_c6/traces.tar.gz": "61a8855cddcba3ce83ea82ffd298877cb29ddd43d76543f18a1923132990dcb6",
+    "heldout_llm_late_c12/source.tar.gz": "271e2e5a87940906c4b7bbe9a615b6721a0c89547c24c0519915e7b971403f3a",
+    "heldout_llm_late_c12/traces.tar.gz": "ef4dec894978fc9bb4497c67849c5ac1113164fa2505b2e98c1a891a1c4a24d5",
+    "heldout_llm_late_c6/source.tar.gz": "635a62e3e607438ca3fd80ca50c0b0b344dc14314a6621dafb52d126e40e43ed",
+    "heldout_llm_late_c6/traces.tar.gz": "449ee0420510c1797daedc767b3c0e1950bcea457e6031a2b2a55e5683e3726e",
+    "heldout_scripted_early/source.tar.gz": "8c73e4633d57777bd6570ec5b9cf2bdf3f7242749912a9f3bdcee8c334b8d51e",
+    "heldout_scripted_early/traces.tar.gz": "a97ee267bbe8a5cc96c23b1f9985010dcf6fd34638a51ccf74e0e91f65d906a7",
+    "heldout_scripted_late/source.tar.gz": "c6072c5b0ed01bc29ab61e1db6a99ff5fd64430e92e15383f229f1ab21be6a74",
+    "heldout_scripted_late/traces.tar.gz": "d56c2bddbc84ee33938dcc59de8e551fb2c07f60855a2edccb1978e135a7e367",
+    "server_logs.tar.gz": "c3a09909521e84148a7e3028420d1e60e287038d6d04f5931ecfbb6ac1822995",
+    "startup_timing/requests.tar.gz": "c98322d3b56009ba0883d808d71d23b079355a679688a115722079bd3933407b",
+    "startup_timing/traces.tar.gz": "fd451f06c15fc8bed2c6612d155f0fabbca2b89c893ff839ddcba6b7b1c32796",
+    "startup_timing_initial/requests.tar.gz": "fb32795a0594c3da2bc6b5049e88adffe76632bc81d81e7203492e7f53013692",
+    "startup_timing_initial/traces.tar.gz": "e11cd33f9eadd9a2c7b707156537666670c63843ca39d9245b456f5d56c12ed5"
+  },
+  "caveat": "An interruption is retained in the ledger. Archive completeness does not imply every task succeeded."
+}

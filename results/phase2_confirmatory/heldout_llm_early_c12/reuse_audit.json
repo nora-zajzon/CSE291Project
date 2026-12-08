@@ -1,0 +1,9 @@
+{
+  "auditor_sha256": "19fc9ac0d4494d0c9ba3205749b98cd6c877dc1f9ee0bc328298ff36d0ef9caf",
+  "trials": 690,
+  "reused_agent_stages": 1076,
+  "specification_invalid_agent_stages": 55,
+  "provenance_consistency_verified": true,
+  "retention_counts_verified": true,
+  "interpretation": "Offline strict schema/factual checks against current simulated records and finite plan/call policy. Matching provenance is separate from semantic truth. This audit never informs recovery and is excluded from method inference/latency costs."
+}

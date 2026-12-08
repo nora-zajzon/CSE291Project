@@ -1,0 +1,9 @@
+{
+  "successfully_recorded_unique_responses": 1305,
+  "backend_reported_prompt_tokens": 621350,
+  "backend_reported_completion_tokens": 192979,
+  "successful_response_wall_s": 7713.80776582181,
+  "scope": "Entire quality-study cache, including comparison diagnostics and clean references; not per-method logical costs.",
+  "exclusions": "Startup trials are uncached and recorded separately. The canceled infrastructure request has unknown token/time cost; these are successful-response totals, not all-attempt totals.",
+  "cache_archive_sha256": "2b5eacb50609616c864e39b89dbd29e032095c7b603296af9612f929adc90c88"
+}
